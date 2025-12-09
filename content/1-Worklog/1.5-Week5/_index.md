@@ -1,58 +1,53 @@
 ﻿---
-title: "Week 5 Worklog"
-date: 2025-09-10
+title: "Worklog Week 5"
+date: 2025-10-06
 weight: 1
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
 
 ### Week 5 Objectives:
 
-* Connect and get acquainted with members of First Cloud Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Work with AWS Security Hub and analyze security findings.
+* Configure and operate VPC, EC2, and Lambda using Web-hooks and resource Tagging.
+* Create and manage IAM Users, Policies, Roles, and practice using Switch Role across regions.
+* Experiment with permission boundaries and access limitations for IAM users.
+* Use CloudTrail, Athena, and S3 encryption for monitoring and data analysis.
+* Deploy and manage EC2 instances, S3 buckets, IAM roles, and access keys.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks to be completed this week:
+| Day | Task | Start Date | End Date | Reference |
+| --- | ---- | ---------- | -------- | --------- |
+| Mon | - Activate AWS Security Hub (Module 05-Lab18-02) <br> - Review scoring for each control (Module 05-Lab18-03) <br> - Remove Security Hub configurations (Module 05-Lab18-04) | 06/10/2025 | 06/10/2025 | <https://000018.awsstudygroup.com/> |
+| Tue | - Build VPC, Security Group, and EC2 (Module 05-Lab22-2.1 to 2.3) <br> - Set up Slack Incoming Web-hooks (Module 05-Lab22-2.4) <br> - Tag compute resources (Module 05-Lab22-3) <br> - Assign Role to Lambda (Module 05-Lab22-4) <br> - Configure Stop/Start automation & verify logs (Module 05-Lab22-5.1 to 6) <br> - Remove test environment (Module 05-Lab22-7) | 07/10/2025 | 07/10/2025 | <https://000022.awsstudygroup.com/> |
+| Wed | - Apply and manage Tags on EC2 & related AWS services (Module 05-Lab27-2.1.1 to 2.2) <br> - Build Resource Group (Module 05-Lab27-3) <br> - Clean up Tag-based resources (Module 05-Lab27-4) | 08/10/2025 | 08/10/2025 | <https://000027.awsstudygroup.com/> |
+| Thu | - Add IAM Users, Policies, and Roles (Module 05-Lab28-2.1 to 4) <br> - Use Switch Role and test multi-region EC2 access (Module 05-Lab28-5.1 to 5.2.5) <br> - Remove IAM configurations (Module 05-Lab28-6) | 09/10/2025 | 09/10/2025 | <https://000028.awsstudygroup.com/> |
+| Fri | - Create restricted IAM User with limited permissions & test boundaries (Module 05-Lab30-3 to 5) <br> - Cleanup environment (Module 05-Lab30-6) | 10/10/2025 | 10/10/2025 | <https://000030.awsstudygroup.com/> |
+| Sat | - Build IAM Policy, Role, Group, User, configure KMS, S3, CloudTrail, Athena, and work with encrypted data (Module 05-Lab33-2.1 to 6) <br> - Remove KMS & related resources (Module 05-Lab33-7) | 11/10/2025 | 11/10/2025 | <https://000033.awsstudygroup.com/> |
+| Sun | - Manage IAM Groups, Users, Admin Roles, Switch Role, and apply time/IP restrictions (Module 05-Lab44) <br> - Deploy EC2, S3, and IAM Role/Key, then clean up (Module 05-Lab48) | 12/10/2025 | 12/10/2025 | <https://000044.awsstudygroup.com/> <br> <https://000048.awsstudygroup.com/> |
 
+### Week 5 Results:
 
-### Week 5 Achievements:
+* **AWS Security Hub:**
+  * Successfully enabled Security Hub, analyzed controls, and removed all test findings.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* **VPC, EC2 & Lambda:**
+  * Created a complete environment using VPC, EC2, and Lambda.
+  * Integrated Slack Web-hooks for event notifications.
+  * Used Tags and Resource Groups for easier resource management.
 
-* Successfully created and configured an AWS Free Tier account.
+* **IAM Management:**
+  * Built IAM Users, Groups, Policies, and Roles.
+  * Practiced Switch Role between multiple regions.
+  * Implemented restricted users with IP and time-based access rules.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* **CloudTrail, Athena & S3:**
+  * Activated S3 bucket with encryption, enabled CloudTrail logging, and queried logs using Athena.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* **Resource Management:**
+  * Ensured all resources were fully removed after testing to avoid charges.
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
-
+* **Self-evaluation:**
+  * Improved understanding of AWS security, IAM permissions, and automation workflows.
+  * Gained confidence in handling access controls, auditing tools, and serverless integrations.

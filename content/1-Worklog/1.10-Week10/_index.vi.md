@@ -1,60 +1,33 @@
 ﻿---
-title: "Worklog Tuần 10"
-date: 2025-09-10
+title: "Worklog Week 10"
+date: 2025-11-10
 weight: 2
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
 
-### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Week 10 Objectives
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+ * Tập trung vào việc tổng hợp nội dung từ Proposal và Proposal Template để xây dựng thành một bản workshop hoàn chỉnh.
+ * Mục tiêu chính là đảm bảo bố cục chuẩn AWS, nội dung rõ ràng, và tài liệu có thể sử dụng trực tiếp trong buổi trình bày của nhóm.
 
+### Weekly Tasks
 
-### Kết quả đạt được tuần 10:
+| Day | Tasks | Start Date | Completion Date | Resources |
+| --- | ----- | ----------- | ---------------- | --------- |
+| 2 | - Đọc lại toàn bộ Proposal của BDSS team <br> - Nghiên cứu kỹ Proposal Template <br> - Xác định phạm vi nội dung cần đưa vào workshop | 10/11/2025 | 10/11/2025 | proposal.docx, Proposal Template.docx |
+| 3 | - Phân tích cấu trúc workshop theo template <br> - Lọc và lựa chọn các phần nội dung phù hợp từ cả hai tài liệu | 11/11/2025 | 11/11/2025 | Proposal Template.docx |
+| 4 | - Soạn bản nháp các phần: Introduction, Background, Objectives <br> - Điều chỉnh ngôn ngữ, giọng văn cho sát phong cách trình bày của AWS | 12/11/2025 | 12/11/2025 | proposal.docx |
+| 5 | - Xây dựng nội dung chính của workshop gồm: <br>&emsp; + Kiến trúc hệ thống <br>&emsp; + Luồng xử lý dữ liệu <br>&emsp; + Quy trình CI/CD <br>&emsp; + Mô hình bảo mật | 13/11/2025 | 14/11/2025 | proposal.docx |
+| 6 | - Tổng hợp phần ước tính chi phí AWS và phân tích rủi ro <br> - Sắp xếp lại bố cục để đồng bộ theo layout workshop | 14/11/2025 | 15/11/2025 | Proposal Template.docx |
+| 7 | - Hoàn thiện bản Workshop Draft cuối cùng <br> - Rà soát format, tối ưu tiêu đề và nội dung <br> - Gửi tài liệu hoàn chỉnh cho team để review | 16/11/2025 | 16/11/2025 | — |
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Week 10 Results
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Chuẩn bị các phần: giới thiệu, bối cảnh, kiến trúc, bảo mật, CI/CD, chi phí và roadmap.
+* Xây dựng lại phần kiến trúc BDSS một cách trực quan, tối ưu cho mục đích trình bày.
+* Tích hợp đầy đủ phần cost estimate, risk assessment và kế hoạch triển khai.
+* Tài liệu workshop sẵn sàng chuyển sang giai đoạn review và luyện tập trước khi trình bày.
 

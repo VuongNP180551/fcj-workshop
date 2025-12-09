@@ -1,53 +1,52 @@
 ﻿---
 title: "Worklog Week 4"
-date: 2025-09-22
+date: 2025-09-29
 weight: 1
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
 
-### Week 4 Objectives:
+### Week 4 Objectives :
 
-* Gain knowledge of **Amazon S3** and cloud data management.  
-* Understand **IAM (Identity and Access Management)** for user and permission management.  
-* Get familiar with **AWS Billing & Cost Management** for monitoring service costs.  
+* Practice advanced AWS Backup deployment and configure notification services.
+* Perform full VM migration from On-Premises to AWS through AMI creation.
+* Strengthen skills in S3, Storage Gateway, and File Share operations.
+* Deploy Multi-AZ File Systems using SSD & HDD, monitor system metrics, and manage user access.
+* Manage static S3 hosting, CloudFront delivery, versioning, replication, and proper cleanup procedures.
 
-### Tasks for this week:
-| Day | Task | Start Date | Completion Date | Reference |
-| --- | ---- | ---------- | ---------------- | --------- |
-| 2 | - Introduction to Amazon S3 <br>&emsp; + Concept of Bucket & Object <br>&emsp; + Storage Classes (Standard, IA, Glacier...) <br>&emsp; + Versioning and Lifecycle rules | 22/09/2025 | 22/09/2025 | <https://000005.awsstudygroup.com/> |
-| 3 | - **Hands-on 1:** <br>&emsp; + Create S3 Bucket <br>&emsp; + Upload / Download files <br>&emsp; + Enable Versioning and verify | 23/09/2025 | 23/09/2025 | <https://000005.awsstudygroup.com/> |
-| 4 | - Basics of IAM: <br>&emsp; + User, Group, Role, Policy <br>&emsp; + Root user vs IAM user <br>&emsp; + Best Practices in account management | 24/09/2025 | 24/09/2025 | <https://000045.awsstudygroup.com/> |
-| 5 | - **Hands-on 2:** <br>&emsp; + Create IAM user <br>&emsp; + Assign permissions (Policy) <br>&emsp; + Log in with IAM user to test privileges | 25/09/2025 | 25/09/2025 | <https://000045.awsstudygroup.com/> |
-| 6 | - AWS Cost Management: <br>&emsp; + Introduction to Billing Dashboard <br>&emsp; + Basic Cost Explorer <br>&emsp; + Set up Billing Alarm with CloudWatch | 26/09/2025 | 26/09/2025 | <https://000046.awsstudygroup.com/> |
-| 7 | - **Hands-on 3 + Summary:** <br>&emsp; + Review billing in Free Tier <br>&emsp; + Practice with Cost Explorer <br>&emsp; + Consolidate knowledge of S3 + IAM + Billing | 27/09/2025 | 28/09/2025 | <https://000046.awsstudygroup.com/> |
+### Work plan for the week:
+| Day | Task | Start | End | Resources |
+| --- | ----- | ------ | ---- | ---------- |
+| Mon | - Create S3 Bucket (Module 04-Lab13-02.1) <br> - Deploy Backup infrastructure (Module 04-Lab13-02.2) <br> - Set up Backup Plan (Module 04-Lab13-03) <br> - Configure Backup notifications (Module 04-Lab13-04) | 29/09/2025 | 29/09/2025 | 000013, 000014 |
+| Tue | - Perform data restore test (Module 04-Lab13-05) <br> - Remove all Backup-related resources (Module 04-Lab13-06) | 30/09/2025 | 30/09/2025 | 000013, 000014 |
+| Wed | - Work with VMWare Workstation (Module 04-Lab14-01) <br> - Export On-Prem VM (Module 04-Lab14-02.1) <br> - Upload VM to AWS (Module 04-Lab14-02.2) <br> - Import VM into AWS (Module 04-Lab14-02.3) <br> - Launch EC2 Instance using AMI (Module 04-Lab14-02.4) | 01/10/2025 | 01/10/2025 | 000024, 000025 |
+| Thu | - Configure S3 Bucket ACL (Module 04-Lab14-03.1) <br> - Export VM from EC2 Instance (Module 04-Lab14-03.2) <br> - Clean up AWS VM resources (Module 04-Lab14-05) | 02/10/2025 | 02/10/2025 | 000024, 000025 |
+| Fri | - Set up Storage Gateway (Module 04-Lab24-2.1) <br> - Configure File Shares (Module 04-Lab24-2.2) <br> - Mount File Shares on On-Prem system (Module 04-Lab24-2.3) <br> - Cleanup tasks (Module 04-Lab24-3) | 03/10/2025 | 03/10/2025 | 000024 |
+| Sat | - Deploy Multi-AZ SSD & HDD File System (Module 04-Lab25-2.2 & 2.3) <br> - Create File Shares, run performance tests, and monitor system activity (Module 04-Lab25-3–5) <br> - Enable deduplication, shadow copies, manage sessions & quotas, scale throughput & storage (Module 04-Lab25-6–12) | 04/10/2025 | 04/10/2025 | 000024 |
+| Sun | - Clean the Multi-AZ environment (Module 04-Lab25-13) <br> - Build S3 website, upload files, configure CloudFront, apply versioning & replication, and finalize cleanup (Module 04-Lab57-2.1–11) | 05/10/2025 | 05/10/2025 | 000057 |
 
+### Week 4 Achievements:
 
-### Week 4 Outcomes:
+* **Advanced AWS Backup:**
+  * Deployed a complete Backup Plan, enabled email notifications, and validated restore capability.
+  * Successfully removed all Backup-related components afterward.
 
-* Gained a solid understanding of **Amazon S3**:  
-  * Bucket, Object, and different Storage Classes.  
-  * How to use Versioning to manage multiple file versions.  
-  * Lifecycle rules to automate data storage and deletion.  
+* **Virtual Machine & AMI operations:**
+  * Completed the process of exporting, uploading, and importing On-Prem VM into AWS.
+  * Launched an EC2 instance from AMI and configured S3 ACL permissions.
+  * Cleaned up VM images and related resources.
 
-* Successfully completed **S3 hands-on exercises**:  
-  * Created Buckets, uploaded and downloaded files.  
-  * Enabled Versioning and verified file versions.  
+* **Storage Gateway & Multi-AZ File System:**
+  * Set up Storage Gateway, created File Shares, and mounted them on On-Prem devices.
+  * Built a Multi-AZ File System using SSD/HDD, executed performance tests, and monitored real-time metrics.
+  * Enabled advanced management features: deduplication, shadow copies, user control, quotas, and scaling.
 
-* Learned the basics of **IAM**:  
-  * Difference between Root user and IAM user.  
-  * Created IAM user and assigned proper Policies.  
-  * Logged in as IAM user to test permissions.  
+* **S3 & CloudFront:**
+  * Deployed static S3 website, integrated with CloudFront for global delivery.
+  * Practiced versioning, cross-region replication, and resource cleanup.
 
-* Understood **AWS Billing & Cost Management**:  
-  * Used Billing Dashboard to track account charges.  
-  * Explored Cost Explorer for cost visualization.  
-  * Configured Billing Alarm to trigger alerts when exceeding thresholds.  
-
-* End-of-week practical skills:  
-  * Able to implement the workflow from data management (S3) → user management (IAM) → cost monitoring (Billing).  
-  * Understood the relationship between resources, security, and cost in AWS operations.  
+* **Self-assessment:**
+  * Strengthened knowledge of Backup, Storage Gateway, Multi-AZ File Systems, AMI migration, and S3/CloudFront.
+  * Maintained good cost-control habits through consistent cleanup processes.
+  * Prepared for next week’s modules on IAM, security, and optimization.

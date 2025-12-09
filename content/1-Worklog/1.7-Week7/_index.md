@@ -1,58 +1,51 @@
 ﻿---
-title: "Week 7 Worklog"
-date: 2025-09-10
+title: "Worklog Week 7"
+date: 2025-10-20
 weight: 1
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
 
 ### Week 7 Objectives:
 
-* Connect and get acquainted with members of First Cloud Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Work with S3, DynamoDB, and Redshift to store and manage datasets.
+* Build data pipelines utilizing services such as Kinesis, Glue, DataBrew, and EMR.
+* Execute analytical workloads using Athena and Kinesis Data Analytics, and present insights through QuickSight.
+* Develop serverless workloads and interactive BI dashboards.
+* Gain practical experience using CloudShell, AWS SDK, and Cloud9 for coding and data operations.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks | Start Date | End Date | Resources |
+| --- | ----- | ---------- | -------- | --------- |
+| Mon | - Set up S3 bucket, Delivery Stream, sample dataset, configure Glue Crawler, validate data, prepare session, analyze using Athena, build visuals with QuickSight, and remove resources afterward (Module 07-Lab35-3.1 to 7) | 20/10/2025 | 20/10/2025 | <https://000035.awsstudygroup.com/> |
+| Tue | - Explore DynamoDB console, practice backup and cleanup, apply advanced design patterns, deploy global serverless app, build event-driven workflow (Module 07-Lab39-1 to 8) | 21/10/2025 | 21/10/2025 | <https://000039.awsstudygroup.com/> |
+| Wed | - Prepare database environment, manage tables, monitor cost, apply tagging, check usage metrics, run queries, and clean resources (Module 07-Lab40-2.1 to 4) | 22/10/2025 | 22/10/2025 | <https://000040.awsstudygroup.com/> |
+| Thu | - Get familiar with CloudShell, console, and SDK; create Cloud9 instance; download/upload dataset to S3; configure DataBrew for profiling, cleansing, and transformation (Module 07-Lab60 & 07-Lab70) | 23/10/2025 | 23/10/2025 | <https://000060.awsstudygroup.com/> |
+| Fri | - Construct pipeline, ingest/manage/catalog datasets, transform using Glue (interactive + GUI), DataBrew, and EMR; perform analysis with Athena and Kinesis Data Analytics; visualize with QuickSight; build API with Lambda; warehouse data on Redshift (Module 07-Lab72-2 to 13) | 24/10/2025 | 24/10/2025 | <https://000070.awsstudygroup.com/> |
+| Sat | - Build analytical dashboards, enhance layout, and create interactive dashboard (Module 07-Lab73-3 to 5) | 25/10/2025 | 25/10/2025 | <https://000072.awsstudygroup.com/> |
+| Sun | - Summarize the week, revise output, delete unused resources, complete self-assessment, and prepare for next week's content | 26/10/2025 | 26/10/2025 | <https://000073.awsstudygroup.com/> |
 
+### Achievements in Week 7:
 
-### Week 7 Achievements:
+* Data management & processing:
+  * Successfully handled data setups across S3, DynamoDB, and Redshift.
+  * Constructed end-to-end pipelines using Kinesis, Glue, DataBrew, and EMR.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Analysis & visualization:
+  * Processed and queried datasets via Athena and Kinesis Data Analytics.
+  * Built dashboards and visual insights with QuickSight.
 
-* Successfully created and configured an AWS Free Tier account.
+* Serverless applications:
+  * Implemented serverless solutions integrated with DynamoDB and Lambda.
+  * Built globally distributed event-driven workflows.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Programming & data handling tools:
+  * Practiced using CloudShell, AWS SDK, and Cloud9 for scripting and data tasks.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Resource management:
+  * Completed cleanup tasks to prevent unnecessary AWS charges.
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
-
+* Self-assessment:
+  * Improved competency in data engineering workflows, analytics, dashboarding, and serverless development.
+  * Ready for upcoming lessons involving deeper security, tagging strategy, and cost optimization.

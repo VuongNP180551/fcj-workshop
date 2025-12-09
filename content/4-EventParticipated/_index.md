@@ -1,45 +1,67 @@
 ﻿---
-title: "Events Participated"
-date: 2025-09-10
-weight: 4
+title: "AWS Cloud Mastery Series #3: Well-Architected Security Pillar – Summary Report"
+date: 2025-11-29
+weight: 3
 chapter: false
-pre: " <b> 4. </b> "
+pre: "<b> 3. </b>"
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
-{{% /notice %}}
 
-> In this section, you should list and describe in detail the events you have participated in during your internship or work experience.  
-> 
-> Each event should be presented in the format Event 1, Event 2, Event 3…, along with the following details:
-> * Event name
-> * Date and time
-> * Location (if applicable)
-> * Your role in the event (attendee, event support, speaker, etc.)
-> * A brief description of the event’s content and main activities
-> * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
-> * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
+## Event Overview
+- **Event:** AWS Cloud Mastery Series #3 – Security Pillar
+- **Organizer:** Kha Van
+- **Location:** AWS Vietnam Office, Bitexco Financial Tower, District 1, Ho Chi Minh City
 
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
+## Key Highlights
+- **Opening & Security Foundation**
+    - Role of Security Pillar in AWS Well-Architected Framework
+    - Core principles: Least Privilege, Zero Trust, Defense in Depth
+    - Shared Responsibility Model
+    - Top cloud threats in Vietnam
 
-### [Event 1](4.1-Event1/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+- **Pillar 1 – Identity & Access Management (IAM)**
+    - Modern IAM Architecture: Users, Roles, Policies – avoid long-term credentials
+    - IAM Identity Center: SSO, permission sets
+    - SCP & permission boundaries for multi-account setups
+    - MFA, credential rotation, Access Analyzer
+    - Mini Demo: validate IAM policy and simulate access
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+- **Pillar 2 – Detection**
+    - Continuous Monitoring: CloudTrail (org-level), GuardDuty, Security Hub
+    - Logging at all layers: VPC Flow Logs, ALB/S3 logs
+    - Alerting & automation with EventBridge
+    - Detection-as-Code: infrastructure + rules
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+- **Pillar 3 – Infrastructure Protection**
+    - Network & Workload Security
+    - VPC segmentation, private vs public placement
+    - Security Groups vs NACLs: recommended models
+    - WAF, Shield, Network Firewall
+    - Workload protection: EC2, ECS/EKS security basics
 
-&emsp;**Role:** Attendee  
+- **Pillar 4 – Data Protection**
+    - Encryption, Keys & Secrets
+    - KMS: key policies, grants, rotation
+    - Encryption at-rest & in-transit: S3, EBS, RDS, DynamoDB
+    - Secrets Manager & Parameter Store – rotation patterns
+    - Data classification & access guardrails
 
----
+- **Pillar 5 – Incident Response (IR)**
+    - IR lifecycle following AWS guidelines
+    - Playbook examples: compromised IAM key, S3 public exposure, EC2 malware detection
+    - Snapshot, isolation, evidence collection
+    - Auto-response via Lambda / Step Functions
 
-### [Event 2](4.2-Event2/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+- **Wrap-Up & Q&A**
+    - Summary of the 5 pillars
+    - Common pitfalls & real-world enterprise experiences in Vietnam
+    - Security learning roadmap: Security Specialty, SA Pro
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
-
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-
-&emsp;**Role:** Attendee  
-
+## Takeaways
+- **Security Awareness:** Understand core principles, shared responsibility, and top cloud threats.
+- **Modern IAM:** Manage users, roles, policies, SSO, MFA, rotation, and access analysis.
+- **Detection & Monitoring:** CloudTrail, GuardDuty, Security Hub, multi-layer logging, EventBridge automation.
+- **Infrastructure Protection:** VPC segmentation, Security Groups/NACLs, WAF/Shield, EC2/ECS/EKS security basics.
+- **Data Protection:** Encryption at-rest & in-transit, KMS, Secrets Manager, Parameter Store, data classification.
+- **Incident Response:** Playbooks, auto-response, snapshots, isolation, evidence collection.
+- **Learning Path:** Follow AWS Security Specialty & SA Pro roadmap; apply best practices to real-world environments.

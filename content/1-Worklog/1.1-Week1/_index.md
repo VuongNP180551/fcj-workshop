@@ -1,60 +1,46 @@
 ﻿---
-title: "Worklog Week 1"
-date: 2025-09-10
+title: "Week 1 Worklog"
+date: 2025-09-08
 weight: 1
 chapter: false
-pre: " <b> 1.1. </b> "
+pre: "<b> 1.1. </b>"
 ---
-{{% notice warning %}}
-⚠️ **Note:** The following information is for reference only. Please **do not copy verbatim** into your official report, including this warning.
-{{% /notice %}}
 
+### Week 1 Objectives
 
-### Goals for Week 1:
+* Set up a basic AWS Free Tier account and complete the initial configuration.
+* Learn essential account-level security practices including MFA, user management, and access control.
+* Become comfortable navigating the AWS Management Console and performing basic operations with the AWS CLI.
 
-* Connect and get to know members of the First Cloud Journey (FCJ).  
-* Understand basic AWS services and how to use the Console & CLI.  
+### Weekly Task Plan
 
-### Tasks to be completed this week:
-| Day | Task | Start Date | Completion Date | Reference |
-| --- | ---- | ---------- | ---------------- | ---------- |
-| 2   | - Meet with FCJ members <br> - Read and acknowledge the rules and regulations at the internship unit | 08/09/2025 | 08/09/2025 | |
-| 3   | - Learn about AWS and its main service categories: Compute, Storage, Networking, Database, ... | 09/09/2025 | 09/09/2025 | <https://000001.awsstudygroup.com/vi/> |
-| 4   | - Create an AWS Free Tier account <br> - Explore AWS Console & AWS CLI <br> - **Practice:** Create an account, install & configure AWS CLI, use basic commands | 10/09/2025 | 10/09/2025 | <https://000001.awsstudygroup.com/vi/> |
-| 5   | - Basic security configuration: Set up Virtual MFA, create Admin Group & User, enable Account Authentication Support <br> - Create Budget from template | 11/09/2025 | 11/09/2025 | <https://000007.awsstudygroup.com/vi/> |
-| 6   | - **Practice:** Create Cost Budget, Usage Budget, Reservation Budget, Savings Plans Budget | 12/09/2025 | 12/09/2025 | <https://000007.awsstudygroup.com/vi/> |
+| Day | Task | Start Date | End Date | Reference |
+| --- | ---- | ---------- | -------- | --------- |
+| Mon | - Register a new AWS Free Tier account (Module 01-Lab01-01) <br> - Enable Virtual MFA for the root user (Module 01-Lab01-02) | 08/09/2025 | 08/09/2025 | https://000001.awsstudygroup.com/ |
+| Tue | - Create an Admin group and an Admin IAM user (Module 01-Lab01-03) <br> - Configure Account Authentication Support (Module 01-Lab01-04) | 09/09/2025 | 09/09/2025 | https://000007.awsstudygroup.com/ |
+| Wed | - Create a Budget using a predefined template (Module 01-Lab07-01) <br> - Set up a Cost Budget (Module 01-Lab07-02) | 10/09/2025 | 10/09/2025 | https://000009.awsstudygroup.com/ |
+| Thu | - Configure a Usage Budget (Module 01-Lab07-03) <br> - Create a Reserved Instance Budget (Module 01-Lab07-04) | 11/09/2025 | 11/09/2025 | https://000009.awsstudygroup.com/ |
+| Fri | - Create a Savings Plans Budget (Module 01-Lab07-05) <br> - Clean up and remove all created Budgets (Module 01-Lab07-06) | 12/09/2025 | 12/09/2025 | https://000009.awsstudygroup.com/ |
+| Sat | - Explore AWS Support plans (Module 01-Lab09-01) <br> - Review types of support cases (Module 01-Lab09-02) <br> - Change support plan settings (Module 01-Lab09-03) <br> - Practice managing support tickets (Module 01-Lab09-04) | 13/09/2025 | 13/09/2025 | https://000007.awsstudygroup.com/ |
+| Sun | - Review configurations and remove any test resources | 14/09/2025 | 14/09/2025 | - |
 
+### Week 1 Summary & Outcomes
 
-### Achievements in Week 1:
+* **AWS Account Setup**
+  * Completed Free Tier account registration.
+  * Secured the environment by enabling MFA on the root account.
+  * Created an Admin IAM user and group to avoid using the root account for daily tasks.
+  * Fully configured account authentication and basic protection settings.
 
-* **Getting started at FCJ:**
-  * Successfully connected with FCJ members, building a good communication foundation.  
-  * Understood and followed the unit’s rules and regulations.  
+* **Budget Configuration**
+  * Successfully created all required budget types: Template, Cost, Usage, RI, and Savings Plans.
+  * Practiced cleaning up unused budgets to avoid unnecessary alerts and clutter.
 
-* **Basic AWS account management:**
-  * Created and activated an AWS Free Tier account.  
-  * Secured the root account by enabling MFA (Multi-Factor Authentication).  
-  * Created an Admin Group and IAM Admin user to replace root usage.  
-  * Verified AWS account information.  
+* **AWS Support Understanding**
+  * Gained a clear understanding of available AWS Support plans.
+  * Practiced working with support cases, including creating, modifying, and managing tickets.
 
-* **Familiarization with AWS Management Console:**
-  * Logged in and explored the AWS Console interface.  
-  * Learned how to access and manage basic services via the Console.  
-  * Practiced display customization and navigation in the Console.  
-
-* **Cost management with AWS Budgets:**
-  * Created a Cost Budget to monitor service expenses.  
-  * Created a Usage Budget to track resource usage.  
-  * Learned and configured a Reservation Budget to manage Reserved Instance costs.  
-  * Experimented with Savings Plans Budget for long-term cost optimization.  
-
-* **Support & troubleshooting:**
-  * Learned how to open a Support Case in AWS to contact AWS Support when needed.  
-
-* **Resource cleanup:**
-  * Performed clean-up (delete/stop test resources) to avoid unwanted charges.  
-
-* **Self-assessment:**
-  * Completed basic account setup and security configuration.  
-  * Gained knowledge on creating admin users and groups, as well as monitoring costs with Budgets.  
-  * Ready for Week 2 with more in-depth AWS service learning (e.g., EC2, S3, VPC…).  
+* **Personal Reflection**
+  * Strengthened knowledge of AWS account setup, IAM security, and permission handling.
+  * Improved skills in cost monitoring and basic administrative tasks.
+  * Ready to proceed to service-level configurations in upcoming weeks.

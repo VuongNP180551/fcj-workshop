@@ -1,60 +1,55 @@
 ﻿---
-title: "Worklog Tuần 9"
-date: 2025-09-10
+title: "Worklog Tuần 9 (VI)"
+date: 2025-11-03
 weight: 1
 chapter: false
-pre: " <b> 1.9. </b> "
+pre: " <b>1.9.</b> "
+draft: false
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-
-### Mục tiêu tuần 9:
-
-* Kết nối, làm quen với các thành viên trong First Cloud Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
-
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Kết quả đạt được tuần 9:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
 
 
 
+## Mục tiêu Tuần 9
+
+* Thu thập yêu cầu và bắt đầu soạn nội dung cho cả **Proposal** và **Proposal Template** của dự án BDSS.
+* Viết các phần mở đầu: Executive Summary, Problem Statement, Solution Overview.
+* Xác định và chốt kiến trúc AWS sẽ đưa vào cả hai tài liệu.
+* Hoàn thành bản nháp đầu tiên của Proposal và xây dựng cấu trúc khung cho Proposal Template.
+
+## Công việc trong tuần
+
+| Ngày | Công việc                                                                                                                                         | Bắt đầu | Kết thúc | Tài liệu tham khảo |
+| --- |---------------------------------------------------------------------------------------------------------------------------------------------------| ---------- | -------- | ----------------- |
+| Thứ 2 | - Nhận yêu cầu từ mentor về nội dung cần có trong Proposal & Proposal Template<br>- Xác định cấu trúc chung của hai tài liệu                      | 03/11/2025 | 03/11/2025 | proposal.docx <br> Proposal Template.docx |
+| Thứ 3 | - Soạn **Executive Summary** cho Proposal<br>- Chuẩn bị phần tương ứng trong Proposal Template                                                    | 04/11/2025 | 04/11/2025 | proposal.docx |
+| Thứ 4 | - Viết **Problem Statement**: mô tả vấn đề của dự án<br>- Điều chỉnh nội dung để đưa vào Proposal Template                                        | 05/11/2025 | 05/11/2025 | Tài liệu nhóm |
+| Thứ 5 | - Soạn phần **Proposed Solution** của Proposal<br>- Hoàn thiện phần Solution Overview trong Proposal Template song song                           | 06/11/2025 | 06/11/2025 | proposal.docx |
+| Thứ 6 | - Mô tả **Solution Architecture** theo mô hình 4 lớp<br>- Điều chỉnh cách trình bày kiến trúc trong Proposal Template theo chuẩn AWS              | 07/11/2025 | 07/11/2025 | AWS Docs |
+| Thứ 7 | - Viết **Technical Implementation** và roadmap triển khai<br>- Điền các phần tương ứng trong Proposal Template (Activities, Deliverables, Scope…) | 08/11/2025 | 08/11/2025 | Proposal Template.docx |
+| Chủ nhật | - Hoàn thiện bản nháp đầu tiên của cả Proposal và Proposal Template<br>- Gửi mentor để nhận phản hồi<br>- Cập nhật Worklog Tuần 9                 | 09/11/2025 | 09/11/2025 | Slack / Họp nhóm |
+
+## Thành tựu Tuần 9
+
+* Hoàn thành bản nháp đầu tiên của **Proposal** và xây dựng khung nội dung cho **Proposal Template**, bao gồm:
+  * Executive Summary
+  * Problem Statement
+  * Proposed Cloud Solution
+  * Kiến trúc giải pháp 4 lớp
+  * Bản nháp Technical Implementation
+
+* Xây dựng cấu trúc hoàn chỉnh của Proposal Template sẵn sàng cho việc bổ sung nội dung chi tiết tuần sau.
+
+* Hiểu rõ hơn yêu cầu của mentor và sự khác biệt giữa 2 loại tài liệu:
+  * Proposal: mô tả chi tiết
+  * Proposal Template: theo chuẩn cấu trúc AWS
+
+* Chốt kiến trúc AWS áp dụng cho cả Proposal và Proposal Template:
+  * Route 53, CloudFront
+  * API Gateway → EC2
+  * RDS MySQL
+  * Cognito Authorization
+  * CI/CD Pipeline
+  * Lớp Monitoring & Security
+
+* Tạo nền tảng vững chắc cho tuần tiếp theo để hoàn thiện:  
+  Kế hoạch kỹ thuật, Dự toán chi phí, Đánh giá rủi ro, và hoàn thiện Proposal Template.

@@ -1,49 +1,40 @@
-﻿---
-title: "Worklog Tuần 3"
-date: 2025-09-17
-weight: 1
-chapter: false
-pre: " <b> 1.3. </b> "
----
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+﻿
 
+### Mục tiêu của tuần 3:
 
-### Mục tiêu tuần 3:
+* Nắm quy trình triển khai AWS Backup và thực hiện phục hồi dữ liệu thử nghiệm.
+* Cài đặt S3, Storage Gateway và thao tác với dữ liệu thông qua File Share.
+* Thiết lập trang web tĩnh trên S3 và phân phối nội dung bằng CloudFront.
+* Tìm hiểu các tính năng nâng cao của S3 như versioning, replication và quản lý quyền truy cập.
+* Xóa các tài nguyên sau khi thử nghiệm nhằm tránh phát sinh chi phí.
 
-* Nắm kiến thức cơ bản về **dịch vụ lưu trữ và bảo mật trên AWS**.  
-* Làm quen với **AWS S3**, **IAM (Identity and Access Management)** và **CloudWatch** để quản lý, giám sát hệ thống.  
+### Nhiệm vụ chi tiết:
+| Ngày | Công việc | Bắt đầu | Kết thúc | Tài nguyên |
+| --- | -------- | -------- | -------- | ---------- |
+| Thứ 2 | - Làm quen AWS Backup (Module 03-Lab13-01) <br> - Khởi tạo hạ tầng (Module 03-Lab13-02.2) <br> - Tạo Backup Plan (Module 03-Lab13-03) | 22/09/2025 | 22/09/2025 | https://000013.awsstudygroup.com/ |
+| Thứ 3 | - Thử nghiệm phục hồi dữ liệu (Module 03-Lab13-05) <br> - Loại bỏ tài nguyên Backup không cần thiết (Module 03-Lab13-06) | 23/09/2025 | 23/09/2025 | https://000013.awsstudygroup.com/ |
+| Thứ 4 | - Tạo bucket S3 và EC2 phục vụ Storage Gateway (Module 03-Lab24-01.1 & 01.2) <br> - Thiết lập Storage Gateway và tạo File Share (Module 03-Lab24-02.1 & 02.2) | 24/09/2025 | 24/09/2025 | https://000024.awsstudygroup.com/ |
+| Thứ 5 | - Tạo bucket, tải dữ liệu và kích hoạt chế độ static website (Module 03-Lab57-02.1, 02.2, 03) <br> - Cho phép public access và kiểm thử website (Module 03-Lab57-04–06) | 25/09/2025 | 25/09/2025 | https://000057.awsstudygroup.com/ |
+| Thứ 6 | - Vô hiệu hóa public access, cấu hình CloudFront và thử nghiệm phân phối nội dung (Module 03-Lab57-07.1–07.3) <br> - Sử dụng versioning, di chuyển file, và thực hiện replication đa vùng (Module 03-Lab57-08–10) | 26/09/2025 | 26/09/2025 | https://000057.awsstudygroup.com/ |
+| Thứ 7 | - Xóa tài nguyên S3 và CloudFront sau khi hoàn tất (Module 03-Lab57-11) | 27/09/2025 | 27/09/2025 | https://000057.awsstudygroup.com/ |
+| Chủ nhật | - Tổng hợp kết quả tuần, đánh giá các kỹ năng đã học và ghi nhận kinh nghiệm làm việc với Backup, Storage Gateway và S3/CloudFront | 28/09/2025 | 28/09/2025 | N/A |
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
-| --- | --------- | ------------ | ---------------- | -------------- |
-| 2 | - Giới thiệu về **Amazon S3** <br>&emsp; + Khái niệm và vai trò của S3 <br>&emsp; + Bucket & Object <br>&emsp; + Lớp lưu trữ (Storage Classes) <br>&emsp; + Cơ chế phân quyền cơ bản | 15/09/2025 | 15/09/2025 | <https://000048.awsstudygroup.com/> |
-| 3 | - **Thực hành 1:** <br>&emsp; + Tạo S3 bucket <br>&emsp; + Upload / Download file <br>&emsp; + Thiết lập quyền truy cập (Public / Private) <br>&emsp; + Thử lifecycle policy đơn giản | 16/09/2025 | 16/09/2025 | <https://000048.awsstudygroup.com/> |
-| 4 | - Tìm hiểu về **IAM**: <br>&emsp; + User, Group, Role <br>&emsp; + Chính sách (Policies) và quyền truy cập <br>&emsp; + Thực hành gán quyền cho IAM User để quản lý S3 | 17/09/2025 | 17/09/2025 | <https://000049.awsstudygroup.com/> |
-| 5 | - **Thực hành 2:** <br>&emsp; + Tạo IAM User và Group <br>&emsp; + Gán quyền S3 ReadOnly / FullAccess <br>&emsp; + Kiểm tra đăng nhập bằng IAM User mới | 18/09/2025 | 18/09/2025 | <https://000049.awsstudygroup.com/> |
-| 6 | - Giới thiệu về **CloudWatch**: <br>&emsp; + CloudWatch Metrics <br>&emsp; + CloudWatch Logs <br>&emsp; + CloudWatch Alarms <br>&emsp; + Use case: giám sát EC2 và S3 | 19/09/2025 | 19/09/2025 | <https://000057.awsstudygroup.com/> |
-| 7 | - **Thực hành 3 + Tổng kết:** <br>&emsp; + Cấu hình CloudWatch Alarm cho EC2 CPU usage <br>&emsp; + Gửi thông báo qua SNS <br>&emsp; + Tổng kết toàn bộ quy trình (S3 → IAM → CloudWatch) | 20-21/09/2025 | 21/09/2025 | <https://000057.awsstudygroup.com/> |
+### Kết quả đạt được:
 
+* **AWS Backup:**
+  * Tạo Backup Plan và phục hồi dữ liệu thành công trong môi trường thử nghiệm.
+  * Dọn dẹp tài nguyên đảm bảo không phát sinh chi phí.
 
-### Kết quả đạt được tuần 3:
+* **Storage Gateway & S3:**
+  * Xây dựng môi trường gồm S3 bucket và EC2 để kích hoạt Storage Gateway.
+  * Tạo File Share và truyền tải dữ liệu thành công.
 
-* **Amazon S3**:
-  * Hiểu bucket, object và các lớp lưu trữ (Standard, IA, Glacier).
-  * Thực hành tạo bucket, upload/download file, cài đặt quyền Public/Private.
-  * Biết cách sử dụng lifecycle policy để tự động quản lý file.
+* **Static Website & CloudFront:**
+  * Thiết lập website tĩnh và xác minh hoạt động bình thường.
+  * Cấu hình CloudFront để tăng hiệu suất truy cập.
+  * Áp dụng các tính năng nâng cao như versioning và replication.
 
-* **IAM (Identity and Access Management)**:
-  * Phân biệt User, Group, Role.
-  * Biết cách viết và gán policy cho IAM User.
-  * Tạo User mới, gán quyền S3 ReadOnly/FullAccess, đăng nhập kiểm chứng.
-
-* **CloudWatch**:
-  * Hiểu khái niệm Metrics, Logs, Alarms.
-  * Thực hành cấu hình alarm cho CPU EC2.
-  * Kết hợp với SNS để nhận thông báo qua email.
-
-* **Kỹ năng tổng hợp cuối tuần**:
-  * Tích hợp các dịch vụ cơ bản: S3 (lưu trữ) + IAM (quyền truy cập) + CloudWatch (giám sát).
-  * Có thể tự triển khai và kết hợp các dịch vụ này trong môi trường thực hành AWS.  
-  * Bước đầu nắm được cách bảo mật và giám sát hệ thống AWS cơ bản.  
+* **Tự đánh giá:**
+  * Hiểu rõ cách triển khai và quản lý các dịch vụ Backup, Storage Gateway và S3/CloudFront.
+  * Rèn luyện thêm kỹ năng cấu hình phân phối nội dung, quản lý dữ liệu và tối ưu tài nguyên.
+  * Sẵn sàng chuyển sang các bài học nâng cao ở tuần tiếp theo.

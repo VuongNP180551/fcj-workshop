@@ -1,127 +1,103 @@
 ﻿---
-title: "Blog 3"
-date: 2025-09-10
+title: "Containers: Building Multi-Architecture Containers with GitHub Actions on AWS"
+date: 2025-12-09
 weight: 1
 chapter: false
-pre: " <b> 3.3. </b> "
----
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-# Getting Started with Healthcare Data Lakes: Using Microservices
-
-Data lakes can help hospitals and healthcare facilities turn data into business insights, maintain business continuity, and protect patient privacy. A **data lake** is a centralized, managed, and secure repository to store all your data, both in its raw and processed forms for analysis. Data lakes allow you to break down data silos and combine different types of analytics to gain insights and make better business decisions.
-
-This blog post is part of a larger series on getting started with setting up a healthcare data lake. In my final post of the series, *“Getting Started with Healthcare Data Lakes: Diving into Amazon Cognito”*, I focused on the specifics of using Amazon Cognito and Attribute Based Access Control (ABAC) to authenticate and authorize users in the healthcare data lake solution. In this blog, I detail how the solution evolved at a foundational level, including the design decisions I made and the additional features used. You can access the code samples for the solution in this Git repo for reference.
-
+pre: "<b> AWS Developer Tools Blog </b>"
 ---
 
-## Architecture Guidance
+## Containers: Building Multi-Architecture Containers with GitHub Actions on AWS
+**Translated by:** [Nguyen Phuc Vuong]
 
-The main change since the last presentation of the overall architecture is the decomposition of a single service into a set of smaller services to improve maintainability and flexibility. Integrating a large volume of diverse healthcare data often requires specialized connectors for each format; by keeping them encapsulated separately as microservices, we can add, remove, and modify each connector without affecting the others. The microservices are loosely coupled via publish/subscribe messaging centered in what I call the “pub/sub hub.”
 
-This solution represents what I would consider another reasonable sprint iteration from my last post. The scope is still limited to the ingestion and basic parsing of **HL7v2 messages** formatted in **Encoding Rules 7 (ER7)** through a REST interface.
+This blog is written by Zakiya Randall, Technical Account Manager, co-authored with Muru Bhaskaran, Senior Solutions Architect.
 
-**The solution architecture is now as follows:**
+## Introduction
 
-> *Figure 1. Overall architecture; colored boxes represent distinct services.*
+As the computing landscape continues to evolve, there is increasing emphasis on supporting diverse computing architectures. This shift is driven by the need for flexibility, efficiency, and performance optimization across different hardware platforms. As a result, building container images compatible with multiple architectures (multi-architecture) is becoming increasingly important for developers and organizations.
 
----
+AWS CodeBuild is a fully managed CI service and now supports managed GitHub Actions runners, allowing users to configure their CodeBuild projects to receive events from GitHub Actions workflows. This post presents a solution using GitHub, GitHub Actions workflows, and CodeBuild to build native container images for both x86 and AWS Graviton-based computing. Once completed, the multi-architecture images are pushed to Amazon Elastic Container Registry (Amazon ECR).
 
-While the term *microservices* has some inherent ambiguity, certain traits are common:  
-- Small, autonomous, loosely coupled  
-- Reusable, communicating through well-defined interfaces  
-- Specialized to do one thing well  
-- Often implemented in an **event-driven architecture**
+## Solution Overview
 
-When determining where to draw boundaries between microservices, consider:  
-- **Intrinsic**: technology used, performance, reliability, scalability  
-- **Extrinsic**: dependent functionality, rate of change, reusability  
-- **Human**: team ownership, managing *cognitive load*
+Architecture overview:
 
----
+- Committing a change to the GitHub repository triggers the workflow.
+- CodeBuild runners for both architectures start to build the container images.
+- Code is checked out from the GitHub repository.
+- Credentials are configured to access the AWS account.
+- A role is used to log in to Amazon ECR.
+- The multi-architecture image is built with image variants for both architectures.
 
-## Technology Choices and Communication Scope
+## Prerequisites
 
-| Communication scope                       | Technologies / patterns to consider                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Within a single microservice              | Amazon Simple Queue Service (Amazon SQS), AWS Step Functions                               |
-| Between microservices in a single service | AWS CloudFormation cross-stack references, Amazon Simple Notification Service (Amazon SNS) |
-| Between services                          | Amazon EventBridge, AWS Cloud Map, Amazon API Gateway                                      |
+To complete this solution, you need:
 
----
+- An AWS account
+- Amazon Command Line Interface (AWS CLI)
+- A GitHub repository
 
-## The Pub/Sub Hub
+## Instructions
 
-Using a **hub-and-spoke** architecture (or message broker) works well with a small number of tightly related microservices.  
-- Each microservice depends only on the *hub*  
-- Inter-microservice connections are limited to the contents of the published message  
-- Reduces the number of synchronous calls since pub/sub is a one-way asynchronous *push*
+### Create GitHub Repository Files
 
-Drawback: **coordination and monitoring** are needed to avoid microservices processing the wrong message.
+You need a GitHub repository to store the Dockerfile, index.html, and GitHub Actions workflow YAML file. These files should be committed to the root of the repository.
 
----
+**index.html**: A simple HTML file displaying a message about containers.
 
-## Core Microservice
+**Dockerfile**: Uses the nginx image from public ECR, copies index.html into the container, exposes port 8080, and runs nginx.
 
-Provides foundational data and communication layer, including:  
-- **Amazon S3** bucket for data  
-- **Amazon DynamoDB** for data catalog  
-- **AWS Lambda** to write messages into the data lake and catalog  
-- **Amazon SNS** topic as the *hub*  
-- **Amazon S3** bucket for artifacts such as Lambda code
+### Create Two CodeBuild Projects
 
-> Only allow indirect write access to the data lake through a Lambda function → ensures consistency.
+Create two CodeBuild projects for x86 and arm64 architectures with the naming convention `<project-name>-x86` and `<project-name>-arm64`. Use OAuth authentication to connect to your GitHub repository and select a suitable environment image for each architecture. CodeBuild will override the Buildspec to use runner setup commands.
 
----
+### Create Amazon ECR Repository
 
-## Front Door Microservice
+Create an Amazon ECR repository to store the x86 and arm64 container images using the AWS CLI:
 
-- Provides an API Gateway for external REST interaction  
-- Authentication & authorization based on **OIDC** via **Amazon Cognito**  
-- Self-managed *deduplication* mechanism using DynamoDB instead of SNS FIFO because:  
-  1. SNS deduplication TTL is only 5 minutes  
-  2. SNS FIFO requires SQS FIFO  
-  3. Ability to proactively notify the sender that the message is a duplicate  
 
----
+### Create IAM Role and Policy
 
-## Staging ER7 Microservice
+1. Create a policy with `AllowPushPull` and `AllowLogin` permissions for the ECR repository.
+2. Create an Identity Provider with OpenID Connect for GitHub Actions.
+3. Create a Web Identity role, attach the policy, specify your GitHub organization, and your repository.
 
-- Lambda “trigger” subscribed to the pub/sub hub, filtering messages by attribute  
-- Step Functions Express Workflow to convert ER7 → JSON  
-- Two Lambdas:  
-  1. Fix ER7 formatting (newline, carriage return)  
-  2. Parsing logic  
-- Result or error is pushed back into the pub/sub hub  
+### Configure GitHub Actions Secrets
 
----
+In your GitHub repository, create secrets:
 
-## New Features in the Solution
+- `AWS_ROLE_ARN` – ARN of the AWS role created
+- `AWS_REGION` – AWS region of your resources
 
-### 1. AWS CloudFormation Cross-Stack References
-Example *outputs* in the core microservice:
-```yaml
-Outputs:
-  Bucket:
-    Value: !Ref Bucket
-    Export:
-      Name: !Sub ${AWS::StackName}-Bucket
-  ArtifactBucket:
-    Value: !Ref ArtifactBucket
-    Export:
-      Name: !Sub ${AWS::StackName}-ArtifactBucket
-  Topic:
-    Value: !Ref Topic
-    Export:
-      Name: !Sub ${AWS::StackName}-Topic
-  Catalog:
-    Value: !Ref Catalog
-    Export:
-      Name: !Sub ${AWS::StackName}-Catalog
-  CatalogArn:
-    Value: !GetAtt Catalog.Arn
-    Export:
-      Name: !Sub ${AWS::StackName}-CatalogArn
+### Prepare GitHub Actions Workflow
 
+Create a YAML file under `.github/workflows` defining the build jobs:
+
+- Use a matrix with `arch: [arm64, x86]`
+- `runs-on` references the corresponding CodeBuild project
+- Checkout the repository, configure AWS credentials, log in to Amazon ECR
+- Extract Docker metadata, build and push Docker images
+- Create a multi-architecture manifest from the x86 and arm64 images
+
+### Test the Solution
+
+- Modify the message in `index.html` and commit to the main branch.
+- GitHub Actions workflows will trigger, and CodeBuild runners will execute jobs for both architectures.
+- Check the build status on GitHub Actions and CodeBuild.
+- Check your Amazon ECR repository, and the x86 and arm64 images will be updated.
+
+### Cleanup
+
+To avoid incurring costs:
+
+- Delete the CodeBuild projects:
+    * `aws codebuild delete-project --name <project-name>-x86`
+    * `aws codebuild delete-project --name <project-name>-arm64`
+- Delete the ECR repository:
+    * `aws ecr delete-repository --repository-name <repository-name> --force`
+
+## Conclusion
+
+This post demonstrates how to integrate GitHub Actions with AWS CodeBuild to build multi-architecture images and store them in Amazon ECR. The images can be pulled by x86 machines or Amazon EC2 AWS Graviton. CodeBuild provides resources and detailed guidance to deploy runners, helping improve CI/CD pipelines.
+
+For more information about Graviton computing, you can visit the AWS website.

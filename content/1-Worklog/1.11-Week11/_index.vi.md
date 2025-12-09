@@ -1,60 +1,34 @@
 ﻿---
-title: "Worklog Tuần 11"
-date: 2025-09-10
+title: "Worklog Week 11"
+date: 2025-11-17
 weight: 2
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+
 
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tổng hợp nội dung  Proposal .
+* Chuẩn bị tài liệu  slide cho buổi trình bày cuối.
+* Đảm bảo tính thống nhất giữa kiến trúc hệ thống và kế hoạch triển khai.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Ngày | Công việc                                                                                                                                                                           | Bắt đầu | Kết thúc | Tài liệu sử dụng |
+|------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| ------- | -------- | ---------------- |
+| Mon  | - Duyệt lại toàn bộ Proposal.docx <br> - Xác định các mục chính cần đưa vào slide trình bày                                                                                         | 17/11/2025 | 17/11/2025 | Proposal.docx |
+| Tue  | - Chuẩn bị lại Executive Summary, Problem Statement và Solution Overview <br> - Viết lại nội dung theo dạng ngắn gọn, phù hợp trình chiếu                                           | 18/11/2025 | 18/11/2025 | Proposal.docx |
+| Wed  | - Xử lý Solution Architecture, gồm: <br>&emsp; + Lớp mạng (Networking) <br>&emsp; + Lớp ứng dụng (Application Layer) <br>&emsp; + CI/CD Pipeline <br>&emsp; + Security & Monitoring | 19/11/2025 | 19/11/2025 | Proposal Template.docx |
+| Thu  | - Tính chi phí AWS (Cost Estimate) <br> - Rà soát Risk Assessment và Timeline <br> - Chuyển nội dung sang dạng gạch đầu dòng cho slide                                              | 20/11/2025 | 20/11/2025 | Proposal.docx |
+| Fri  | - Tạo outline tổng thể cho slide: <br>&emsp; + Summary <br>&emsp; + Problem <br>&emsp; + Architecture <br>&emsp; + Cost <br>&emsp; + Risk <br>&emsp; + Roadmap                      | 21/11/2025 | 21/11/2025 | Nội dung đã tổng hợp |
+| Sat  | - Chuyển nội dung sang tiếng Anh <br> - Kiểm tra tính liền mạch và logic giữa các phần <br> - Chuẩn bị tài liệu gửi nhóm thiết kế slide                                             | 22/11/2025 | 23/11/2025 | Proposal.docx, Proposal Template.docx |
 
-### Kết quả đạt được tuần 11:
+### Kết quả đạt được trong tuần 11:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thành nội dung từ hai tài liệu  nhóm .
+* Tạo outline rõ ràng cho bộ slide trình bày cuối, phân tách hợp lý giữa nội dung trọng tâm và phần bổ sung.
+* Đảm bảo sự thống nhất giữa kiến trúc hệ thống, kế hoạch triển khai và nội dung trình bày.
+* Sẵn sàng chuyển sang giai đoạn thiết kế slide và chuẩn bị cho buổi trình bày cuối cùng.
 

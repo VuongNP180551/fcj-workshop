@@ -1,6 +1,6 @@
-﻿---
+---
 title: "Proposal"
-date: 2025-09-10
+
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
@@ -11,111 +11,162 @@ pre: " <b> 2. </b> "
 
 In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+# SportShop E-Commerce Platform
+## A Cost-Optimized AWS Three-Tier Architecture for Online Sports Retail
+
+---
 
 ### 1. Executive Summary
-Blood Donation Support System (BDSS)** is a web platform that supports the management and connection of blood donors with medical facilities. The project was developed by a group of students in Ho Chi Minh City to optimize the blood donation process, reduce the burden of searching for donors and improve the efficiency of medical communication.
+The SportShop E-Commerce Platform is designed to modernize online retail operations using a simplified and cost-optimized AWS architecture, suitable for student projects and small-scale applications. The system uses ReactJS for the frontend, Spring Boot for the backend, and Amazon RDS MySQL for persistent data storage.
 
-The system is built on **AWS Cloud architecture**, using **Amazon EC2**, **Amazon RDS**, **API Gateway**, **Cognito** and **CI/CD Pipeline (GitLab + CodePipeline)** for automatic deployment. BDSS supports four user groups (Guest, Member, Staff, Admin), providing features for searching, registering for blood donation, managing blood banks, tracking blood donation processes and visual reporting.
+To reduce cost and complexity, the architecture removes Amazon Cognito, the Application Load Balancer (ALB), NAT Gateway, and banking payment integration. User authentication is handled directly by the backend, which runs on **Elastic Beanstalk single-instance mode**, while static content is delivered through **S3 + CloudFront**.
+
+Despite being simplified, the architecture still follows AWS best practices for security and CI/CD using ACM, Parameter Store, CloudWatch, CodePipeline, and CodeBuild.
+
+---
 
 ### 2. Problem Statement
-### What’s the Problem?
-Healthcare facilities currently manage blood donation processes manually or through disparate tools. Finding donors who match blood type or region is difficult, especially in emergency situations. In addition, data storage systems are not synchronized, making it difficult to analyze, report and optimize blood donation campaigns.
 
-### The Solution
-Developed a **comprehensive blood donation support platform on AWS Cloud**, with functions for blood donation management, searching for donors and blood needers by blood type or geographic location, integrating user authentication via Amazon Cognito, and data governance on Amazon RDS. The frontend was deployed via **Route 53 + CloudFront**, the backend via **API Gateway – EC2**, a MySQL database on **Amazon RDS**, and an automated CI/CD pipeline using **GitLab – CodePipeline**.
+#### Current Problems
+- Slow, manual, and inconsistent deployment workflows
+- Risk of leaked or improperly stored credentials
+- Limited system monitoring and alerting
+- High chance of downtime during updates
 
-### Benefits and Return on Investment
-Reduce the time it takes to find a matching donor by 60–70%. Increase the accuracy of blood type and location information. Optimize operating costs with a flexible, pay-as-you-go cloud architecture. Improve response to blood emergencies
+#### Proposed Solution
+The platform leverages AWS managed services to automate deployments, enhance security, and implement a clean three-layer architecture:
+
+- **Edge:** Route 53, CloudFront (ACM)
+- **Application:** Elastic Beanstalk (single-instance)
+- **Data:** RDS MySQL, S3, CloudWatch
+
+Secrets such as database credentials and JWT signing keys are securely stored in **Parameter Store**.  
+CI/CD is managed through GitLab → CodePipeline → CodeBuild.
+
+#### Benefits
+- Lower AWS cost and reduced architectural complexity
+- Faster deployments through automation
+- Global HTTPS delivery through CloudFront
+- Clear separation between frontend, backend, and database layers
+
+---
 
 ### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+#### AWS Services Used
+- **Amazon Route 53** — DNS
+- **Amazon CloudFront** — CDN and HTTPS distribution
+- **AWS Certificate Manager** — SSL/TLS certificates
+- **Elastic Beanstalk (Single Instance)** — Backend hosting
+- **Amazon RDS MySQL** — Main database
+- **Amazon S3** — Static hosting & media storage
+- **Parameter Store** — Secure secret management
+- **CloudWatch** — Logs and metrics
+- **CodePipeline + CodeBuild** — CI/CD automation
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Layered Architecture
 
-The system is divided into **4 main layers**:
+**Edge Layer**
+- Route 53 → CloudFront
+- CloudFront serves the ReactJS frontend globally over HTTPS
 
-1. *Edge Networking Layer:*
-*Route 53* manages domain and DNS routing.
-*CloudFront* increases page loading speed and delivers static content.
-*AWS WAF* protects against web attacks (SQL injection, DDoS).
+**Application Layer**
+- Spring Boot backend deployed on Elastic Beanstalk single-instance
+- Authentication handled with JWT
+- Secure configuration loaded from Parameter Store
 
-2. *Application & Data Layer:*
-*Amazon EC2*: Deploys backend API and handles main business.
-*Amazon RDS (MySQL)*: Stores blood donor data, blood types, donation history.
-*API Gateway*: Communicates between frontend and backend.
-*Elastic Load Balancer (ELB)*: Distributes load to EC2 instances.
-*NAT Gateway & Internet Gateway*: Supports secure Internet connection.
+**Data Layer**
+- RDS MySQL stores structured application data
+- S3 stores static content and media files
+- CloudWatch provides centralized monitoring
 
-3. *CI/CD & DevOps Layer:*
-*GitLab*: Source code management.
-*AWS CodePipeline, CodeBuild*: Deploy and update automatically.
+---
 
-4. *Monitoring & Security Layer:*
-*Amazon Cognito*: Authentication and authorization (Guest, Member, Staff, Admin).
-*CloudWatch, CloudTrail, IAM, Secrets Manager*: Monitoring, security, system alerts.
-*SNS*: Send notifications when there is an event (blood emergency, suitable donor).
+
 
 ### 4. Technical Implementation
-*Implementation Phases*
-1. *Analysis & Design (January)*
-* Gather requirements, define use cases, design ERD and AWS architecture.
 
-2. *Infrastructure & Pipeline Setup (February)*
-* Configure Route 53, CloudFront, EC2, RDS and CI/CD on AWS.
+- Configure VPC, subnets, and security groups
+- Host frontend on S3 + CloudFront
+- Deploy backend with Elastic Beanstalk
+- Provision RDS MySQL
+- Store secrets in Parameter Store
+- CI/CD pipeline: GitLab → CodePipeline → CodeBuild
+- Enable monitoring via CloudWatch
 
-3. *Development & Testing (March-April)*
-* Build main modules: blood donation registration, search, blood bank management.
-* Integrate Cognito and SNS alert system.
+**Tech Stack:**
+- **Frontend:** ReactJS (S3 + CloudFront)
+- **Backend:** Spring Boot (Java 17)
+- **Database:** Amazon RDS MySQL
+- **CI/CD:** AWS CodePipeline, CodeBuild
+- **Security:** IAM, ACM, Parameter Store, CloudWatch
 
-4. *Deployment & Operation (May)*
-* Deploy the official product and monitor with CloudWatch.
-
-**Yêu cầu kỹ thuật chính:**
-*Frontend:* React/Next.js hoặc Angular (deploy qua S3/CloudFront).
-*Backend:* Node.js/Express trên EC2, giao tiếp qua REST API Gateway.
-*Database:* Amazon RDS MySQL, tối ưu query và backup định kỳ.
-*CI/CD:* GitLab → CodeBuild → CodePipeline → EC2.
-*Auth:* Cognito (4 vai trò: Guest, Member, Staff, Admin).
-*Alert & Logs:* SNS + CloudWatch + CloudTrail.
+---
 
 ### 5. Timeline & Milestones
-| Timeline | Phase | Key Results |
-| ------------- | ---------------------------- | ------------------------------------------------ |
-| **Month 1** | Requirements analysis & design | AWS architecture + use case diagram |
-| **Month 2** | Infrastructure & pipeline setup | EC2, RDS, API Gateway operational |
-| **Month 3–4** | Development & testing | Key modules finalized |
-| **Month 5** | Live deployment | System stable, with Dashboard reporting |
+
+#### Month 1
+- Set up AWS environment (VPC, RDS, S3, CloudFront, Route 53)
+- Deploy backend & frontend
+- Configure CI/CD pipeline
+
+#### Month 2
+- Implement JWT authentication
+- Develop modules: product, order, user management
+- Set up monitoring & alerting
+
+#### Month 3
+- Testing and optimization
+- Final deployment
+- Documentation and training
+
+---
 
 ### 6. Budget Estimation
-| Services | Estimated Cost/Month (USD) | Notes |
-| ---------------------------- | ---------------------------- | -------------------- |
-| EC2 (t2.micro) | 3.50 | Backend REST API |
-| Amazon RDS (MySQL) | 2.80 | 20 GB storage |
-| API Gateway | 0.50 | 5,000 requests |
-| CloudFront + S3 | 0.80 | Website + CDN |
-| Route 53 | 0.50 | Domain & DNS |
-| Cognito | 0.10 | <100 users |
-| CloudWatch + Logs | 0.30 | Monitoring & Alerting |
-| CI/CD (CodePipeline, CodeBuild) | 0.40 | Automated Deployment |
-| **Total** | **8.9 USD/month** | ~106.8 USD/year |
+You can see the cost on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)
+Or download the [budget estimate file](../attachments/budget_estimation.pdf).
 
-> Total costs may vary based on AWS Free Tier or spot instance usage.
+| AWS Service | Monthly Cost |
+|-------------|--------------|
+| Amazon RDS MySQL | $21.84 |
+| Elastic Beanstalk (EC2 t3.micro) | $11.68 |
+| Amazon S3 | $0.26 |
+| Data Transfer | $0.60 |
+| CloudFront | $0.88 |
+| Route 53 | $0.90 |
+| ACM Public Certificate | $0 |
+| CloudWatch Metrics | $3.02 |
+| CodePipeline | $0 |
+| CodeBuild | $0.50 |
+| Parameter Store | $0 |
+| CloudWatch Logs | $1.41 |
+
+**Estimated total:** ~$35–40 per month  
+**Yearly:** ~$420–480
+
+---
 
 ### 7. Risk Assessment
-| Risk | Impact | Probability | Mitigation |
-| -------------------------- | ---------- | ---------- | ----------------------- |
-| Internet Outage | Medium | Medium | Redundancy on EC2 Backup |
-| DDoS Attack | High | Low | AWS WAF + CloudFront |
-| User Data Corruption | High | Low | RDS Backup + IAM Restricted Access |
-| Cost Overrun | Medium | Low | AWS Budget Alert |
-| CI/CD Deployment Disruption | Low | Medium | Pipeline Testing Before Merging |
 
-### 8. Expected Outcomes
-*Technology:* Cloud-native system, automatic CI/CD, multi-user support and high security.
-*Application:* Helps medical facilities manage blood donations effectively, minimizing manual processes.
-*Expansion:* Can be replicated for many other hospitals, integrating AI to analyze blood group needs or predict upcoming blood donations.
+#### Risks
+- Single-instance backend → No fault tolerance
+- No NAT Gateway → Backend cannot call external APIs
+- Risk of JWT token misuse without proper security
 
+#### Mitigation
+- Enable Elastic Beanstalk auto-recovery and health checks
+- Apply secure authentication & token handling practices
+- Utilize RDS automated backups and snapshots
+
+---
+
+### 8. Future Enhancements
+
+1. **Amazon Cognito** — MFA, OAuth, Social Login
+2. **Application Load Balancer** — Multi-instance scaling & high availability
+3. **NAT Gateway** — Allow backend to call external APIs
+4. **Payment Integrations:** VNPay, Stripe, PayPal
+5. **RDS Multi-AZ** — High availability and automatic failover
+6. **S3 Lifecycle + Glacier** — Cost-optimized long-term storage
+7. **AWS X-Ray + OpenSearch** — Tracing and advanced logging
+8. **Microservices Architecture with ECS/EKS** — Scale backend into multiple services 

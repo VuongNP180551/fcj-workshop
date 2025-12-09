@@ -1,58 +1,43 @@
-﻿---
-title: "Worklog Week 2"
-date: 2025-09-10
-weight: 1
-chapter: false
-pre: " <b> 1.2. </b> "
----
-{{% notice warning %}}
-⚠️ **Note:** The following information is for reference only. Please **do not copy verbatim** into your official report, including this warning.
-{{% /notice %}}
+﻿
 
+### Week 2 Objectives
 
-### Goals for Week 2:
+* Build and configure an AWS network environment using VPC, Subnets, Route Tables, IGW, NAT Gateway, and security layers.
+* Launch EC2 instances across different subnets and validate connectivity.
+* Implement a Hybrid DNS architecture using Route 53 Resolver.
+* Explore and deploy VPC Peering and AWS Transit Gateway for inter-VPC connectivity.
 
-* Connect and get to know members of the First Cloud Journey.  
-* Understand the basics of AWS services, and how to use the Console & CLI.  
+### Weekly Task Breakdown
 
-### Tasks to be completed this week:
-| Day | Task | Start Date | Completion Date | Reference |
-| --- | ---- | ---------- | ---------------- | ---------- |
-| 2 | - Introduction to EC2 <br>&emsp; + EC2 concept <br>&emsp; + Instance Types (t2.micro, t3, m5...) <br>&emsp; + AMI (Amazon Machine Image) <br>&emsp; + Basic EBS | 08/09/2025 | 08/09/2025 | <https://000002.awsstudygroup.com/> |
-| 3 | - **Practice 1:** <br>&emsp; + Launch an EC2 instance (Amazon Linux 2) <br>&emsp; + Understand basic configuration during setup <br>&emsp; + Learn about Key Pair for connection | 09/09/2025 | 09/09/2025 | <https://000002.awsstudygroup.com/> |
-| 4 | - Security and Networking: <br>&emsp; + Security Groups (firewall for EC2) <br>&emsp; + Elastic IP (static IP) <br>&emsp; + Basic networking (default VPC, Subnet) | 10/09/2025 | 10/09/2025 | <https://000003.awsstudygroup.com/> |
-| 5 | - **Practice 2:** <br>&emsp; + Connect to EC2 via SSH with key pair <br>&emsp; + Practice remote access and operations on Linux instance <br>&emsp; + Test Elastic IP assignment | 11/09/2025 | 11/09/2025 | <https://000003.awsstudygroup.com/> |
-| 6 | - Storage management: <br>&emsp; + Attach additional EBS Volume to EC2 <br>&emsp; + Mount and check capacity <br>&emsp; + Learn about basic snapshots | 12/09/2025 | 12/09/2025 | <https://000004.awsstudygroup.com/> |
-| 7 | - **Practice 3 + Summary:** <br>&emsp; + Launch another instance for practice <br>&emsp; + Attach / detach EBS volume <br>&emsp; + Review the full process (Launch → Connect → Elastic IP → EBS) | 13/09/2025 | 13/09/2025 | <https://000004.awsstudygroup.com/> |
+| Day | Tasks | Start Date | End Date | Reference |
+| --- | ------ | ---------- | -------- | --------- |
+| Mon | - Introduction to Amazon VPC & Site-to-Site VPN (Module 02-Lab03-01) <br> - Subnets overview (Module 02-Lab03-01.1) <br> - Route Table basics (Module 02-Lab03-01.2) <br> - Internet Gateway setup (Module 02-Lab03-01.3) <br> - NAT Gateway configuration (Module 02-Lab03-01.4) | 15/09/2025 | 15/09/2025 | https://000003.awsstudygroup.com/ |
+| Tue | - Security Groups configuration (Module 02-Lab03-02.1) <br> - Network ACLs (Module 02-Lab03-02.2) <br> - VPC Resource Mapping (Module 02-Lab03-02.3) | 16/09/2025 | 16/09/2025 | https://000003.awsstudygroup.com/ |
+| Wed | - Create a new VPC (Module 02-Lab03-03.1) <br> - Add subnets (Module 02-Lab03-03.2) <br> - Attach an Internet Gateway (Module 02-Lab03-03.3) <br> - Configure route tables for outbound internet traffic (Module 02-Lab03-03.4) <br> - Create necessary Security Groups (Module 02-Lab03-03.5) | 17/09/2025 | 17/09/2025 | https://000010.awsstudygroup.com/ |
+| Thu | - Launch EC2 instances within subnets (Module 02-Lab03-04.1) <br> - Test network communication (Module 02-Lab03-04.2) <br> - Set up a NAT Gateway (Module 02-Lab03-04.3) <br> - Configure EC2 Instance Connect Endpoint (Module 02-Lab03-04.5) | 18/09/2025 | 18/09/2025 | https://000010.awsstudygroup.com/ |
+| Fri | - Configure Hybrid DNS using Route 53 Resolver (Module 02-Lab10-01) <br> - Generate Key Pairs (Module 02-Lab10-02.1) <br> - Deploy CloudFormation Templates (Module 02-Lab10-02.2) <br> - Update Security Groups (Module 02-Lab10-02.3) <br> - Connect to RDGW (Module 02-Lab10-03) | 19/09/2025 | 19/09/2025 | https://000019.awsstudygroup.com/ |
+| Sat | - Deploy DNS architecture: Outbound Endpoints (Module 02-Lab10-05.1) <br> - Create Resolver Rules (Module 02-Lab10-05.2) <br> - Configure Inbound Endpoints (Module 02-Lab10-05.3) <br> - Validate DNS queries (Module 02-Lab10-05.4) <br> - Remove unused DNS resources (Module 02-Lab10-06) | 20/09/2025 | 20/09/2025 | https://000019.awsstudygroup.com/ |
+| Sun | - VPC Peering introduction (Module 02-Lab19-01) <br> - Deploy CloudFormation Templates (Module 02-Lab19-02.1) <br> - Create Security Groups (Module 02-Lab19-02.2) <br> - Launch EC2 instance (Module 02-Lab19-02.3) <br> - Modify Network ACLs (Module 02-Lab19-03) <br> - Establish VPC Peering connection (Module 02-Lab19-04) <br> - Configure Route Tables (Module 02-Lab19-05) <br> - Enable Cross-Peer DNS (Module 02-Lab19-06) <br> - Clean up resources (Module 02-Lab19-07) <br> - Setup AWS Transit Gateway (Module 02-Lab20-01 → 20-07) | 21/09/2025 | 21/09/2025 | https://000020.awsstudygroup.com/ |
 
+### Week 2 Achievements :
 
-### Achievements in Week 2:
+* **AWS Networking**
+  * Designed a complete VPC architecture including subnets, route tables, IGW, NAT Gateway, and security layers.
+  * Deployed EC2 instances across private/public subnets and validated connectivity paths.
+  * Enabled EC2 Instance Connect Endpoint to streamline instance access.
 
-* Gained solid understanding of **Amazon EC2** basics:  
-  * Different instance types (t2.micro, t3, m5...) and their purposes.  
-  * AMI (Amazon Machine Image) and how to choose an OS when launching a virtual machine.  
-  * EBS (Elastic Block Store) and its role in storing data for EC2.  
+* **Hybrid DNS Configuration**
+  * Generated Key Pairs and launched CloudFormation environments.
+  * Set up Security Groups and successfully connected to the RDGW.
+  * Implemented Route 53 Resolver inbound/outbound endpoints and applied resolver rules.
+  * Cleared unused DNS components after validation.
 
-* Successfully practiced **launching an EC2 instance** on AWS Console:  
-  * Selected AMI (Amazon Linux 2).  
-  * Chose a suitable instance type (Free Tier).  
-  * Created and downloaded a Key Pair for connection.  
+* **VPC Peering & Transit Gateway**
+  * Implemented VPC Peering, updated routing, and enabled cross-VPC DNS resolution.
+  * Created and configured AWS Transit Gateway, including attachments and routing.
+  * Removed lab environments to avoid unnecessary charges.
 
-* Learned about **Security Groups** and understood how to configure firewall rules for an instance.  
-
-* Practiced with **Elastic IP**: created, attached, and tested stability of a static IP compared to the default Public IP.  
-
-* Became proficient in **SSH connection to EC2**:  
-  * Used `.pem` key pair to connect.  
-  * Checked system status and ran basic commands on the Linux instance.  
-
-* Managed **storage with EBS**:  
-  * Attached an additional EBS volume to an instance.  
-  * Mounted, formatted, and verified available capacity.  
-  * Understood what snapshots are and when to use them for backup.  
-
-* **End-of-week practical skills**:  
-  * Completed the full workflow: **Launch → Connect → Elastic IP → Attach EBS → Verify snapshot**.  
-  * Able to repeat the steps independently.  
-
-* Gained strong integration between theory and practice in managing EC2 and its related resources.  
+* **Self-Assessment**
+  * Strengthened understanding of AWS networking, DNS resolution, and inter-VPC communication methods.
+  * Successfully performed end-to-end deployments, testing, and cleanup.
+  * Confident and ready for more advanced modules in the next weeks.

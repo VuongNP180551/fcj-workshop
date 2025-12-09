@@ -1,6 +1,6 @@
-﻿---
+---
 title: "Bản đề xuất"
-date: 2025-09-10
+
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
@@ -11,114 +11,162 @@ pre: " <b> 2. </b> "
 
 Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
 
-# Blood Donation Support System
-## Phần mềm hỗ trợ hiến máu
+# SportShop E-Commerce Platform
+## Kiến trúc AWS ba tầng tối ưu chi phí cho hệ thống bán lẻ thể thao trực tuyến
+
+---
+
+### 1. Tóm tắt điều hành (Executive Summary)
+SportShop E-Commerce Platform được xây dựng nhằm hiện đại hóa hoạt động bán hàng trực tuyến, phù hợp cho quy mô sinh viên hoặc dự án nhỏ. Hệ thống sử dụng ReactJS cho frontend, Spring Boot cho backend và Amazon RDS MySQL để lưu trữ dữ liệu.
+
+Để giảm chi phí và đơn giản hoá, hệ thống loại bỏ Amazon Cognito, ALB, NAT Gateway và thanh toán ngân hàng. Backend chạy trên **Elastic Beanstalk single-instance**, trong khi frontend được phân phối qua **S3 + CloudFront**.
+
+Dù tối giản, kiến trúc vẫn đảm bảo các best practice AWS thông qua ACM, Parameter Store, CloudWatch và CI/CD (CodePipeline + CodeBuild).
+
+---
+
+### 2. Tuyên bố vấn đề (Problem Statement)
+
+#### Vấn đề hiện tại
+- Quy trình deploy thủ công, chậm và dễ lỗi
+- Secrets dễ bị lộ hoặc quản lý sai
+- Giám sát hệ thống hạn chế
+- Dễ downtime khi cập nhật hệ thống
+
+#### Giải pháp đề xuất
+Nền tảng sử dụng AWS Managed Services nhằm tự động hóa triển khai, tăng cường bảo mật, và tách bạch kiến trúc thành 3 lớp:
+
+- **Edge:** Route 53, CloudFront (ACM)
+- **Application:** Elastic Beanstalk (single-instance)
+- **Data:** RDS MySQL, S3, CloudWatch
+
+Secrets (database, JWT key) lưu tại **Parameter Store**.  
+CI/CD triển khai theo chuỗi GitLab → CodePipeline → CodeBuild.
+
+#### Lợi ích
+- Giảm chi phí & đơn giản hoá vận hành
+- Đẩy nhanh triển khai qua CI/CD
+- Phân phối nội dung HTTPS toàn cầu qua CloudFront
+- Phân lớp rõ ràng giúp dễ mở rộng sau này
+
+---
+
+### 3. Kiến trúc giải pháp (Solution Architecture)
+
+#### Dịch vụ AWS sử dụng
+- **Route 53** — DNS
+- **CloudFront** — CDN & SSL
+- **Elastic Beanstalk** — Backend Spring Boot
+- **RDS MySQL** — CSDL quan hệ
+- **S3** — Lưu trữ static & media
+- **Parameter Store** — Lưu secrets
+- **CloudWatch** — Logs & metrics
+- **CodePipeline + CodeBuild** — CI/CD
+
+#### Thiết kế theo từng tầng
+
+**Edge Layer**
+- Route 53 → CloudFront
+- CloudFront phục vụ frontend ReactJS qua HTTPS
+
+**Application Layer**
+- Backend Spring Boot chạy Elastic Beanstalk single-instance
+- JWT authentication xử lý nội bộ
+- Secrets lấy từ Parameter Store
+
+**Data Layer**
+- RDS MySQL lưu dữ liệu
+- S3 lưu media + build frontend
+- CloudWatch giám sát hệ thống
 
 
-### 1. Tóm tắt điều hành  
-Blood Donation Support System (BDSS)** là nền tảng web hỗ trợ quản lý và kết nối người hiến máu với cơ sở y tế. Dự án được phát triển bởi nhóm sinh viên tại TP. Hồ Chí Minh nhằm tối ưu quy trình hiến máu, giảm tải khâu tìm kiếm người hiến và nâng cao hiệu quả truyền thông y tế.
-
-Hệ thống được xây dựng trên **kiến trúc AWS Cloud**, sử dụng **Amazon EC2**, **Amazon RDS**, **API Gateway**, **Cognito** và **CI/CD Pipeline (GitLab + CodePipeline)** để tự động triển khai. BDSS hỗ trợ bốn nhóm người dùng (Guest, Member, Staff, Admin), cung cấp tính năng tra cứu, đăng ký hiến máu, quản lý kho máu, theo dõi quy trình hiến máu và báo cáo trực quan.
-
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các cơ sở y tế hiện đang quản lý quy trình hiến máu thủ công hoặc thông qua các công cụ rời rạc. Việc tìm kiếm người hiến máu phù hợp nhóm máu hoặc theo khu vực gặp khó khăn, đặc biệt trong tình huống khẩn cấp. Ngoài ra, hệ thống lưu trữ dữ liệu chưa đồng bộ, gây khó khăn trong việc phân tích, báo cáo và tối ưu chiến dịch hiến máu.  
-
-*Giải pháp*  
-Phát triển **nền tảng hỗ trợ hiến máu toàn diện trên AWS Cloud**, với các chức năng quản lý hiến máu, tìm kiếm người hiến và người cần máu theo nhóm máu hoặc vị trí địa lý, tích hợp xác thực người dùng qua Amazon Cognito và quản trị dữ liệu trên Amazon RDS. Frontend được triển khai qua **Route 53 + CloudFront**, backend thông qua **API Gateway – EC2**, cơ sở dữ liệu MySQL trên **Amazon RDS**, và pipeline tự động CI/CD bằng **GitLab – CodePipeline**.
-
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giảm 60–70% thời gian tìm kiếm người hiến máu phù hợp. Tăng độ chính xác thông tin nhóm máu và vị trí. Tối ưu chi phí vận hành với kiến trúc cloud linh hoạt, trả phí theo mức sử dụng. Cải thiện khả năng phản hồi trong các trường hợp máu khẩn cấp 
-
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
-
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
-
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
-
-Hệ thống được chia thành **4 lớp chính**:
-
-1. *Edge Networking Layer:*
-*Route 53* quản lý domain và DNS routing.
-*CloudFront* tăng tốc độ tải trang và phân phối nội dung tĩnh.
-*AWS WAF* bảo vệ chống tấn công web (SQL injection, DDoS).
-
-2. *Application & Data Layer:*
-*Amazon EC2*: Triển khai backend API và xử lý nghiệp vụ chính.
-*Amazon RDS (MySQL)*: Lưu trữ dữ liệu người hiến máu, nhóm máu, lịch sử hiến.
-*API Gateway*: Giao tiếp giữa frontend và backend.
-*Elastic Load Balancer (ELB)*: Phân phối tải cho các instance EC2.
-*NAT Gateway & Internet Gateway*: Hỗ trợ kết nối Internet an toàn.
-
-3. *CI/CD & DevOps Layer:*
-*GitLab*: Quản lý mã nguồn.
-*AWS CodePipeline, CodeBuild*: Triển khai và cập nhật tự động.
-
-4. *Monitoring & Security Layer:*
-*Amazon Cognito*: Xác thực và phân quyền (Guest, Member, Staff, Admin).
-*CloudWatch, CloudTrail, IAM, Secrets Manager*: Giám sát, bảo mật, cảnh báo hệ thống.
-*SNS*: Gửi thông báo khi có sự kiện (máu khẩn cấp, người hiến phù hợp).
 
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-1. *Phân tích & thiết kế (Tháng 1)* 
-* Thu thập yêu cầu, xác định use case, thiết kế ERD và kiến trúc AWS.
+### 4. Triển khai kỹ thuật (Technical Implementation)
+- Thiết lập VPC, subnet, security group
+- Hosting frontend qua S3 + CloudFront
+- Deploy backend lên Elastic Beanstalk
+- Tạo & cấu hình RDS MySQL
+- Quản lý secrets với Parameter Store
+- CI/CD: GitLab → CodePipeline → CodeBuild
+- Giám sát qua CloudWatch
 
-2. *Thiết lập hạ tầng & pipeline (Tháng 2)*
-* Cấu hình Route 53, CloudFront, EC2, RDS và CI/CD trên AWS.
+**Tech Stack:**
+- **Frontend:** ReactJS (S3 + CloudFront)
+- **Backend:** Spring Boot (Java 17)
+- **Database:** RDS MySQL
+- **CI/CD:** CodePipeline, CodeBuild
+- **Security:** IAM, ACM, Parameter Store
 
-3. *Phát triển & kiểm thử (Tháng 3–4)*
-* Xây dựng các module chính: đăng ký hiến máu, tìm kiếm, quản lý kho máu.
-* Tích hợp Cognito và hệ thống cảnh báo SNS.
+---
 
-4. *Triển khai & vận hành (Tháng 5)*
-* Triển khai sản phẩm chính thức và giám sát bằng CloudWatch.
+### 5. Lộ trình thực hiện (Timeline & Milestones)
 
-*Yêu cầu kỹ thuật chính:*
-*Frontend:* React/Next.js hoặc Angular (deploy qua S3/CloudFront).
-*Backend:* Node.js/Express trên EC2, giao tiếp qua REST API Gateway.
-*Database:* Amazon RDS MySQL, tối ưu query và backup định kỳ.
-*CI/CD:* GitLab → CodeBuild → CodePipeline → EC2.
-*Auth:* Cognito (4 vai trò: Guest, Member, Staff, Admin).
-*Alert & Logs:* SNS + CloudWatch + CloudTrail.
+#### Tháng 1
+- Setup AWS (VPC, RDS, S3, CloudFront, Route 53)
+- Deploy frontend & backend
+- Cấu hình CI/CD
 
-### 5. Lộ trình & Mốc triển khai  
-| Thời gian | Giai đoạn | Kết quả chính |
-| ------------- | ---------------------------- | ------------------------------------------------ |
-| **Tháng 1** | Phân tích yêu cầu & thiết kế | Kiến trúc AWS + sơ đồ use case |
-| **Tháng 2** | Thiết lập hạ tầng & pipeline | EC2, RDS, API Gateway hoạt động |
-| **Tháng 3–4** | Phát triển & kiểm thử | Hoàn thiện các module chính |
-| **Tháng 5** | Triển khai chính thức | Hệ thống hoạt động ổn định, có báo cáo Dashboard |
+#### Tháng 2
+- Tích hợp JWT Authentication
+- Xây các module: sản phẩm, đơn hàng, người dùng
+- Thiết lập monitoring
 
- 
+#### Tháng 3
+- Kiểm thử hệ thống
+- Tối ưu & hoàn thiện triển khai
+- Viết tài liệu & training
 
-### 6. Ước tính ngân sách  
-| Dịch vụ | Ước tính chi phí/tháng (USD) | Ghi chú |
-| ------------------------------- | ---------------------------- | -------------------- |
-| EC2 (t2.micro) | 3.50 | Backend REST API |
-| Amazon RDS (MySQL) | 2.80 | 20 GB storage |
-| API Gateway | 0.50 | 5.000 request |
-| CloudFront + S3 | 0.80 | Website + CDN |
-| Route 53 | 0.50 | Domain & DNS |
-| Cognito | 0.10 | <100 người dùng |
-| CloudWatch + Logs | 0.30 | Giám sát và cảnh báo |
-| CI/CD (CodePipeline, CodeBuild) | 0.40 | Triển khai tự động |
-| **Tổng cộng** | **8.9 USD/tháng** | ~106.8 USD/năm |
+---
 
-> Toàn bộ chi phí có thể điều chỉnh dựa trên AWS Free Tier hoặc sử dụng spot instance.
+### 6. Ước tính chi phí (Budget Estimation)
 
-### 7. Đánh giá rủi ro  
-| Rủi ro | Ảnh hưởng | Xác suất | Biện pháp giảm thiểu |
-| -------------------------- | ---------- | ---------- | --------------------------------- |
-| Mất kết nối Internet | Trung bình | Trung bình | Dự phòng trên EC2 backup |
-| Tấn công DDoS | Cao | Thấp | AWS WAF + CloudFront |
-| Lỗi dữ liệu người dùng | Cao | Thấp | RDS backup + IAM hạn chế truy cập |
-| Chi phí vượt mức | Trung bình | Thấp | Cảnh báo ngân sách AWS |
-| Gián đoạn triển khai CI/CD | Thấp | Trung bình | Kiểm tra pipeline trước khi merge |
+Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
+Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).
 
-### 8. Kết quả kỳ vọng  
-*Kỹ thuật:* Hệ thống cloud-native, CI/CD tự động, hỗ trợ đa người dùng và bảo mật cao.
-*Ứng dụng:* Giúp cơ sở y tế quản lý hiến máu hiệu quả, giảm thiểu quy trình thủ công.
-*Mở rộng:* Có thể nhân rộng cho nhiều bệnh viện khác, tích hợp thêm AI phân tích nhu cầu nhóm máu hoặc dự đoán đợt hiến máu sắp tới.
+| Dịch vụ | Chi phí/tháng |
+|--------|----------------|
+| RDS MySQL | $21.84 |
+| Elastic Beanstalk (EC2 t3.micro) | $11.68 |
+| S3 | $0.26 |
+| Data Transfer | $0.60 |
+| CloudFront | $0.88 |
+| Route 53 | $0.90 |
+| ACM Public Certificate | $0 |
+| CloudWatch (metrics) | $3.02 |
+| CodePipeline | $0 |
+| CodeBuild | $0.50 |
+| Parameter Store | $0 |
+| CloudWatch Logs | $1.41 |
+
+**Tổng chi phí:** khoảng **$35–40/tháng**  
+**Hàng năm:** ~$420–480
+
+---
+
+### 7. Đánh giá rủi ro (Risk Assessment)
+
+#### Rủi ro
+- Backend chỉ có single-instance → không chịu lỗi
+- Không có NAT → không gọi API ngoài
+- JWT cần quản lý key an toàn
+
+#### Giảm thiểu
+- Bật Elastic Beanstalk health check & auto-recovery
+- Thực hiện coding practice an toàn
+- RDS snapshot + automated backups
+
+---
+
+### 8. Phát triển mở rộng trong tương lai (Future Enhancements)
+
+1. **Amazon Cognito** – MFA, OAuth, Social Login
+2. **Application Load Balancer** – High Availability
+3. **NAT Gateway** – Backend truy cập API ngoài
+4. **Tích hợp thanh toán** – VNPay, Stripe, PayPal
+5. **RDS Multi-AZ** – Tăng HA
+6. **S3 Lifecycle + Glacier** – Tối ưu lưu trữ dài hạn
+7. **X-Ray + OpenSearch** – Tracing & log analytics
+8. **Microservices với ECS/EKS** – Tách backend thành dịch vụ nhỏ
+
+---

@@ -1,47 +1,65 @@
 ﻿---
-title: "Các events đã tham gia"
-date: 2025-09-10
-weight: 4
+title: "AWS Cloud Mastery Series #3: Well-Architected Security Pillar – Summary Report"
+date: 2025-11-29
+weight: 3
 chapter: false
-pre: " <b> 4. </b> "
+pre: "<b> 3. </b>"
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-> Trong phần này, các bạn cần liệt kê và mô tả chi tiết các sự kiện (event) mà mình đã tham gia trong suốt quá trình thực tập hoặc làm việc. 
-> 
-> Mỗi sự kiện nên được trình bày theo định dạng Event 1, Event 2, Event 3…, kèm theo các thông tin:
-> * Tên sự kiện
-> * Thời gian tổ chức
-> * Địa điểm (nếu có)
-> * Vai trò của bạn trong sự kiện (người tham dự, hỗ trợ tổ chức, diễn giả, v.v.)
-> * Mô tả ngắn gọn nội dung và hoạt động chính trong sự kiện
-> * Kết quả hoặc giá trị đạt được (bài học, kỹ năng mới, đóng góp cho nhóm/dự án)
-> * Việc liệt kê này giúp thể hiện rõ sự tham gia thực tế của bạn, cũng như các kỹ năng mềm và kinh nghiệm bạn đã tích lũy qua từng sự kiện.
 
 
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+## Tổng quan sự kiện
+- **Sự kiện:** AWS Cloud Mastery Series #3 – Security Pillar
+- **Người tổ chức:** Kha Van
+- **Địa điểm:** AWS Vietnam Office, Bitexco Financial Tower, Quận 1, TP. Hồ Chí Minh
 
-### [Event 1](4.1-Event1/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
+## Nội dung chính
+- **Opening & Security Foundation**
+    - Vai trò của Security Pillar trong AWS Well-Architected Framework
+    - Nguyên tắc cốt lõi: Least Privilege, Zero Trust, Defense in Depth
+    - Shared Responsibility Model
+    - Các mối đe dọa hàng đầu trong môi trường cloud tại Việt Nam
 
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
+- **Pillar 1 – Identity & Access Management (IAM)**
+    - Modern IAM Architecture: Users, Roles, Policies – tránh long-term credentials
+    - IAM Identity Center: SSO, permission sets
+    - SCP & permission boundaries cho multi-account
+    - MFA, credential rotation, Access Analyzer
+    - Mini Demo: validate IAM policy và simulate access
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+- **Pillar 2 – Detection**
+    - Continuous Monitoring: CloudTrail (org-level), GuardDuty, Security Hub
+    - Logging tại mọi tầng: VPC Flow Logs, ALB/S3 logs
+    - Alerting & automation với EventBridge
+    - Detection-as-Code: infrastructure + rules
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
+- **Pillar 3 – Infrastructure Protection**
+    - Network & Workload Security
+    - VPC segmentation, private vs public placement
+    - Security Groups vs NACLs: mô hình áp dụng
+    - WAF, Shield, Network Firewall
+    - Workload protection: EC2, ECS/EKS security basics
+
+- **Pillar 4 – Data Protection**
+    - Encryption, Keys & Secrets
+    - KMS: key policies, grants, rotation
+    - Encryption at-rest & in-transit: S3, EBS, RDS, DynamoDB
+    - Secrets Manager & Parameter Store – patterns rotation
+    - Data classification & access guardrails
+
+- **Pillar 5 – Incident Response (IR)**
+    - IR lifecycle theo AWS
+    - Playbook ví dụ: compromised IAM key, S3 public exposure, EC2 malware detection
+    - Snapshot, isolation, evidence collection
+    - Auto-response bằng Lambda/Step Functions
 
 
 
-### [Event 2](4.2-Event2/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
-
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
-
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
-
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
-
-
+## Takeaways chính
+- **Nhận thức Security:** Hiểu các nguyên tắc cốt lõi, shared responsibility và top threats trên cloud.
+- **IAM hiện đại:** Quản lý user, role, policy, SSO, MFA, rotation, access analyzer.
+- **Giám sát & detection:** CloudTrail, GuardDuty, Security Hub, logging đa tầng, automation với EventBridge.
+- **Bảo vệ hạ tầng:** VPC segmentation, Security Groups/NACLs, WAF/Shield, cơ bản bảo mật EC2/ECS/EKS.
+- **Bảo vệ dữ liệu:** Encryption at-rest & in-transit, KMS, Secrets Manager, Parameter Store, data classification.
+- **Incident Response:** Playbook, auto-response, snapshot, isolation, evidence collection.
+- **Định hướng học tập:** Roadmap AWS Security Specialty, SA Pro; áp dụng best practices cho môi trường doanh nghiệp Việt Nam.

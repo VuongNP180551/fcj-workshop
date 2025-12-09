@@ -1,61 +1,46 @@
 ﻿---
 title: "Worklog Tuần 1"
-date: 2025-09-10
+date: 2025-09-08
 weight: 1
 chapter: false
-pre: " <b> 1.1. </b> "
+pre: "<b> 1.1. </b>"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu Tuần 1
 
-### Mục tiêu tuần 1:
+* Hoàn thiện việc tạo và cấu hình một tài khoản AWS mới.
+* Làm quen với các tính năng liên quan đến bảo mật, quản lý người dùng, thiết lập ngân sách và dịch vụ hỗ trợ của AWS.
+* Thực hành thao tác cơ bản trên AWS thông qua Console và CLI.
 
-* Kết nối, làm quen với các thành viên trong First Cloud Journey.q
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Công việc cần hoàn thành trong tuần
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
-| --- | --------- | ------------ | ---------------- | -------------- |
-| 2   | - Làm quen với các thành viên FCJ <br> - Đọc và lưu ý nội quy, quy định tại đơn vị thực tập | 08/09/2025 | 08/09/2025 | |
-| 3   | - Tìm hiểu AWS và các nhóm dịch vụ chính: Compute, Storage, Networking, Database, ... | 09/09/2025 | 09/09/2025 | <https://000001.awsstudygroup.com/vi/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** Tạo account, cài & cấu hình AWS CLI, sử dụng lệnh cơ bản | 10/09/2025 | 10/09/2025 | <https://000001.awsstudygroup.com/vi/> |
-| 5   | - Cấu hình bảo mật cơ bản: Setup Virtual MFA, tạo nhóm & user admin, Account Authentication Support <br> - Tạo Budget từ template | 11/09/2025 | 11/09/2025 | <https://000007.awsstudygroup.com/vi/> |
-| 6   | - **Thực hành:** Tạo Cost Budget, Usage Budget, Reservation Budget, Savings Plans Budget | 12/09/2025 | 12/09/2025 | <https://000007.awsstudygroup.com/vi/> |
+| Day | Task | Start Date | End Date | Reference |
+| --- | ---- | ---------- | -------- | --------- |
+| Mon | - Đăng ký tài khoản AWS Free Tier (Module 01-Lab01-01) <br> - Thiết lập Virtual MFA cho root (Module 01-Lab01-02) | 08/09/2025 | 08/09/2025 | https://000001.awsstudygroup.com/ |
+| Tue | - Tạo nhóm Admin và tài khoản Admin riêng (Module 01-Lab01-03) <br> - Thiết lập Account Authentication Support (Module 01-Lab01-04) | 09/09/2025 | 09/09/2025 | https://000007.awsstudygroup.com/ |
+| Wed | - Tạo Budget dựa trên mẫu có sẵn (Module 01-Lab07-01) <br> - Thiết lập Cost Budget (Module 01-Lab07-02) | 10/09/2025 | 10/09/2025 | https://000009.awsstudygroup.com/ |
+| Thu | - Tạo Usage Budget (Module 01-Lab07-03) <br> - Thiết lập RI Budget (Module 01-Lab07-04) | 11/09/2025 | 11/09/2025 | https://000009.awsstudygroup.com/ |
+| Fri | - Tạo Savings Plans Budget (Module 01-Lab07-05) <br> - Dọn dẹp các Budget sau khi test (Module 01-Lab07-06) | 12/09/2025 | 12/09/2025 | https://000009.awsstudygroup.com/ |
+| Sat | - Tìm hiểu các gói Support của AWS (Module 01-Lab09-01) <br> - Phân loại và làm quen với các dạng ticket hỗ trợ (Module 01-Lab09-02) <br> - Thử thay đổi Support Plan (Module 01-Lab09-03) <br> - Quản lý và theo dõi Support Ticket (Module 01-Lab09-04) | 13/09/2025 | 13/09/2025 | https://000007.awsstudygroup.com/ |
+| Sun | - Kiểm tra toàn bộ cấu hình, tổng hợp lại kiến thức và xóa các tài nguyên test | 14/09/2025 | 14/09/2025 | - |
 
+### Kết quả đạt được trong Tuần 1
 
+* **Thiết lập tài khoản AWS**
+  * Hoàn tất đăng ký Free Tier và các bước cấu hình ban đầu.
+  * Bật MFA cho root để tăng tính an toàn của tài khoản.
+  * Tạo user và nhóm Admin để quản trị thay cho root.
+  * Thiết lập đầy đủ phần Account Authentication Support.
 
-### Kết quả đạt được tuần 1:
+* **Quản lý chi phí và ngân sách**
+  * Tạo đầy đủ các loại ngân sách: Template, Cost, Usage, RI và Savings Plans.
+  * Thực hành xóa, reset và dọn dẹp ngân sách để tránh tốn phí ngoài ý muốn.
 
-* Khởi động tại FCJ:
-  * Kết nối thành công với các thành viên trong nhóm FCJ, tạo nền tảng giao tiếp tốt.
-  * Hiểu và tuân thủ các quy định, nội quy tại đơn vị thực tập.
+* **Hệ thống hỗ trợ AWS**
+  * Hiểu rõ cách hoạt động của các gói hỗ trợ AWS Support.
+  * Thực hành tạo ticket, chỉnh sửa và thay đổi Support Plan trực tiếp trên Console.
 
-* Quản lý tài khoản AWS cơ bản:
-  * Tạo và kích hoạt thành công tài khoản AWS Free Tier.
-  * Bảo mật tài khoản root bằng cách bật MFA (Multi-Factor Authentication).
-  * Tạo nhóm quản trị (Admin Group) và user IAM Admin để thay thế việc sử dụng root account.
-  * Xác minh thông tin tài khoản AWS.
-
-* Làm quen với AWS Management Console:
-  * Đăng nhập và tìm hiểu cách sử dụng giao diện AWS Console.
-  * Biết cách truy cập và quản lý dịch vụ cơ bản từ Console.
-  * Thực hành các thao tác cấu hình hiển thị và điều hướng trong Console.
-
-* Quản lý chi phí với AWS Budgets:
-  * Tạo Cost Budget để giám sát chi phí dịch vụ.
-  * Tạo Usage Budget để theo dõi mức sử dụng tài nguyên.
-  * Tìm hiểu và cấu hình Reservation Budget nhằm quản lý chi phí đặt chỗ (Reserved Instances).
-  * Thử nghiệm Savings Plans Budget để tối ưu chi phí dài hạn.
-
-* Hỗ trợ & xử lý sự cố:
-  * Biết cách mở Support Case trong AWS để liên hệ với AWS Support khi cần.
-
-* Dọn dẹp tài nguyên (Clean Up):
-  * Thực hiện clean up (xóa hoặc tắt các tài nguyên thử nghiệm) để tránh phát sinh chi phí ngoài ý muốn.
-
-* Tự đánh giá:
-  * Hoàn thành các bước thiết lập tài khoản và bảo mật cơ bản.
-  * Nắm được cách tạo user và group quản trị, cũng như cơ chế giám sát chi phí qua Budget.
-  * Sẵn sàng cho tuần 2 với các nội dung chuyên sâu hơn về dịch vụ AWS cụ thể (như EC2, S3, VPC…).
+* **Tự đánh giá**
+  * Nắm vững quy trình cấu hình tài khoản, bảo mật và quản lý user.
+  * Biết cách kiểm soát chi phí thông qua hệ thống Budget.
+  * Tự tin để bước sang tuần tiếp theo với các dịch vụ AWS phức tạp hơn.

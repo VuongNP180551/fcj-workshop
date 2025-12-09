@@ -1,127 +1,56 @@
 ﻿---
-title: "Blog 1"
-date: 2025-09-10
+title: "Choosing the Right Execution Option for Your SaaS Product in AWS Marketplace"
+date: 2025-03-28
 weight: 1
 chapter: false
-pre: " <b> 3.1. </b> "
----
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-# Getting Started with Healthcare Data Lakes: Using Microservices
-
-Data lakes can help hospitals and healthcare facilities turn data into business insights, maintain business continuity, and protect patient privacy. A **data lake** is a centralized, managed, and secure repository to store all your data, both in its raw and processed forms for analysis. Data lakes allow you to break down data silos and combine different types of analytics to gain insights and make better business decisions.
-
-This blog post is part of a larger series on getting started with setting up a healthcare data lake. In my final post of the series, *“Getting Started with Healthcare Data Lakes: Diving into Amazon Cognito”*, I focused on the specifics of using Amazon Cognito and Attribute Based Access Control (ABAC) to authenticate and authorize users in the healthcare data lake solution. In this blog, I detail how the solution evolved at a foundational level, including the design decisions I made and the additional features used. You can access the code samples for the solution in this Git repo for reference.
-
 ---
 
-## Architecture Guidance
+# Choosing the Right Execution Option for Your SaaS Product in AWS Marketplace
+**Author:**  
+Pawan Kumar, Technical Account Manager at Amazon Web Services
 
-The main change since the last presentation of the overall architecture is the decomposition of a single service into a set of smaller services to improve maintainability and flexibility. Integrating a large volume of diverse healthcare data often requires specialized connectors for each format; by keeping them encapsulated separately as microservices, we can add, remove, and modify each connector without affecting the others. The microservices are loosely coupled via publish/subscribe messaging centered in what I call the “pub/sub hub.”
+**Translated by:** [Nguyen Phuc Vuong]
 
-This solution represents what I would consider another reasonable sprint iteration from my last post. The scope is still limited to the ingestion and basic parsing of **HL7v2 messages** formatted in **Encoding Rules 7 (ER7)** through a REST interface.
+**Date:** March 28, 2025
 
-**The solution architecture is now as follows:**
+AWS Marketplace sellers, independent software vendors (ISVs), and consulting partners (CPs) need to provide execution options when launching Software-as-a-Service (SaaS) products in AWS Marketplace. Choosing the right execution option is critical. It affects how customers access your product and can significantly impact their experience. Let's explore the available execution options to help you make an informed choice for your SaaS offering.
 
-> *Figure 1. Overall architecture; colored boxes represent distinct services.*
+## Prerequisites
 
----
+Before selecting an execution option, you must be registered as an AWS Marketplace seller. For more information, see [Register as an AWS Marketplace Seller](#) in the AWS Marketplace Seller Guide.
 
-While the term *microservices* has some inherent ambiguity, certain traits are common:  
-- Small, autonomous, loosely coupled  
-- Reusable, communicating through well-defined interfaces  
-- Specialized to do one thing well  
-- Often implemented in an **event-driven architecture**
+## Execution Options
 
-When determining where to draw boundaries between microservices, consider:  
-- **Intrinsic**: technology used, performance, reliability, scalability  
-- **Extrinsic**: dependent functionality, rate of change, reusability  
-- **Human**: team ownership, managing *cognitive load*
+AWS Marketplace allows you to choose from two execution options when listing a SaaS product. The execution option determines the experience your customers have after subscribing to your product in AWS Marketplace.
 
----
+### Default Execution URL
+This option allows you to design and manage the entire onboarding experience. It works well for SaaS products that do not require additional resources in the customer's AWS account. Key details include:
 
-## Technology Choices and Communication Scope
+- Customers are redirected to your product registration website after subscribing.
+- You, as the seller, control the entire registration experience and provide steps for customers to access the product.
 
-| Communication scope                       | Technologies / patterns to consider                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Within a single microservice              | Amazon Simple Queue Service (Amazon SQS), AWS Step Functions                               |
-| Between microservices in a single service | AWS CloudFormation cross-stack references, Amazon Simple Notification Service (Amazon SNS) |
-| Between services                          | Amazon EventBridge, AWS Cloud Map, Amazon API Gateway                                      |
+### SaaS Quick Launch
+This option works well if your SaaS product requires AWS resources deployed in the customer's account. For example, sellers deploying AWS Identity and Access Management roles, databases, or agents in the customer's AWS account can simplify the onboarding experience. Key details include:
 
----
+- SaaS Quick Launch uses AWS CloudFormation stack integration to deploy resources with minimal context switching for customers.
+- Deployment secrets can be stored in the customer's AWS Secrets Manager and used by AWS CloudFormation during deployment, avoiding the need for customers to copy and paste deployment parameters.
+- It provides step-by-step guidance including integrated entitlement verification to ensure customers have the necessary AWS credentials.
+- Products using SaaS Quick Launch display a Quick Launch badge in their description.
 
-## The Pub/Sub Hub
+For more information, see [Enable SaaS Quick Launch](#).
 
-Using a **hub-and-spoke** architecture (or message broker) works well with a small number of tightly related microservices.  
-- Each microservice depends only on the *hub*  
-- Inter-microservice connections are limited to the contents of the published message  
-- Reduces the number of synchronous calls since pub/sub is a one-way asynchronous *push*
+## Conclusion and Next Steps
 
-Drawback: **coordination and monitoring** are needed to avoid microservices processing the wrong message.
+This post discussed the two available execution options for SaaS products in AWS Marketplace. After selecting the execution option that fits your requirements, you can proceed with listing your SaaS product in AWS Marketplace. The following resources may be helpful:
 
----
+- [Hands-on: Create a SaaS Listing](#)
+- [Hands-on: Integrate Your SaaS](#)
+- [Hands-on: Enable SaaS Quick Launch](#)
+- [Verify Your SaaS Listing in AWS Marketplace](#)
+- [Update Product Visibility](#)
 
-## Core Microservice
+## About the Author
 
-Provides foundational data and communication layer, including:  
-- **Amazon S3** bucket for data  
-- **Amazon DynamoDB** for data catalog  
-- **AWS Lambda** to write messages into the data lake and catalog  
-- **Amazon SNS** topic as the *hub*  
-- **Amazon S3** bucket for artifacts such as Lambda code
+Pawan Kumar is a Technical Account Manager at Amazon Web Services, specializing in AWS Marketplace solutions and serverless architectures. He develops innovative strategies to address complex customer challenges and promotes cloud adoption across industries. Outside of work, Pawan enjoys playing cricket and following international tournaments.
 
-> Only allow indirect write access to the data lake through a Lambda function → ensures consistency.
-
----
-
-## Front Door Microservice
-
-- Provides an API Gateway for external REST interaction  
-- Authentication & authorization based on **OIDC** via **Amazon Cognito**  
-- Self-managed *deduplication* mechanism using DynamoDB instead of SNS FIFO because:  
-  1. SNS deduplication TTL is only 5 minutes  
-  2. SNS FIFO requires SQS FIFO  
-  3. Ability to proactively notify the sender that the message is a duplicate  
-
----
-
-## Staging ER7 Microservice
-
-- Lambda “trigger” subscribed to the pub/sub hub, filtering messages by attribute  
-- Step Functions Express Workflow to convert ER7 → JSON  
-- Two Lambdas:  
-  1. Fix ER7 formatting (newline, carriage return)  
-  2. Parsing logic  
-- Result or error is pushed back into the pub/sub hub  
-
----
-
-## New Features in the Solution
-
-### 1. AWS CloudFormation Cross-Stack References
-Example *outputs* in the core microservice:
-```yaml
-Outputs:
-  Bucket:
-    Value: !Ref Bucket
-    Export:
-      Name: !Sub ${AWS::StackName}-Bucket
-  ArtifactBucket:
-    Value: !Ref ArtifactBucket
-    Export:
-      Name: !Sub ${AWS::StackName}-ArtifactBucket
-  Topic:
-    Value: !Ref Topic
-    Export:
-      Name: !Sub ${AWS::StackName}-Topic
-  Catalog:
-    Value: !Ref Catalog
-    Export:
-      Name: !Sub ${AWS::StackName}-Catalog
-  CatalogArn:
-    Value: !GetAtt Catalog.Arn
-    Export:
-      Name: !Sub ${AWS::StackName}-CatalogArn
-
+**TAGS:** AWS Marketplace, Best Practices, Foundational (100), SaaS, Software
