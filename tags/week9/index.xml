@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Week9 on Internship Report</title><link>https://thienluhoan.github.io/workshop-template/tags/week9/</link><description>Recent content in Week9 on Internship Report</description><generator>Hugo</generator><language>en</language><lastBuildDate>Mon, 03 Nov 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://thienluhoan.github.io/workshop-template/tags/week9/index.xml" rel="self" type="application/rss+xml"/><item><title>Worklog Week 9</title><link>https://thienluhoan.github.io/workshop-template/1-worklog/1.9-week9/</link><pubDate>Mon, 03 Nov 2025 00:00:00 +0000</pubDate><guid>https://thienluhoan.github.io/workshop-template/1-worklog/1.9-week9/</guid><description>&lt;h3 id="week-9-objectives">Week 9 Objectives&lt;/h3>
+&lt;ul>
+&lt;li>Gather requirements and begin drafting content for both the &lt;strong>Proposal&lt;/strong> and the &lt;strong>Proposal Template&lt;/strong> of the BDSS project.&lt;/li>
+&lt;li>Write introductory sections including: Executive Summary, Problem Statement, and Solution Overview.&lt;/li>
+&lt;li>Identify and finalize the AWS architecture to be used in both documents.&lt;/li>
+&lt;li>Complete the first draft of the Proposal and establish the structural outline of the Proposal Template.&lt;/li>
+&lt;/ul>
+&lt;h3 id="tasks-for-the-week">Tasks for the Week&lt;/h3>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th style="text-align: left">Day&lt;/th>
+ &lt;th style="text-align: left">Task&lt;/th>
+ &lt;th style="text-align: left">Start Date&lt;/th>
+ &lt;th style="text-align: left">End Date&lt;/th>
+ &lt;th style="text-align: left">References&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td style="text-align: left">Mon&lt;/td>
+ &lt;td style="text-align: left">- Receive mentor’s instructions on required content for the Proposal &amp;amp; Proposal Template&lt;br>- Define the shared outline for both documents&lt;/td>
+ &lt;td style="text-align: left">03/11/2025&lt;/td>
+ &lt;td style="text-align: left">03/11/2025&lt;/td>
+ &lt;td style="text-align: left">proposal.docx &lt;br> Proposal Template.docx&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td style="text-align: left">Tue&lt;/td>
+ &lt;td style="text-align: left">- Draft the &lt;strong>Executive Summary&lt;/strong> for the Proposal&lt;br>- Prepare the corresponding introductory section in the Proposal Template&lt;/td>
+ &lt;td style="text-align: left">04/11/2025&lt;/td>
+ &lt;td style="text-align: left">04/11/2025&lt;/td>
+ &lt;td style="text-align: left">proposal.docx&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td style="text-align: left">Wed&lt;/td>
+ &lt;td style="text-align: left">- Write the &lt;strong>Problem Statement&lt;/strong> describing challenges &lt;br>- Adapt content to fit the Proposal Template format&lt;/td>
+ &lt;td style="text-align: left">05/11/2025&lt;/td>
+ &lt;td style="text-align: left">05/11/2025&lt;/td>
+ &lt;td style="text-align: left">Team materials&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td style="text-align: left">Thu&lt;/td>
+ &lt;td style="text-align: left">- Draft the &lt;strong>Proposed Solution&lt;/strong> section&lt;br>- Complete the Solution Overview for the Proposal Template in parallel&lt;/td>
+ &lt;td style="text-align: left">06/11/2025&lt;/td>
+ &lt;td style="text-align: left">06/11/2025&lt;/td>
+ &lt;td style="text-align: left">proposal.docx&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td style="text-align: left">Fri&lt;/td>
+ &lt;td style="text-align: left">- Develop the &lt;strong>Solution Architecture&lt;/strong> based on the 4-layer model&lt;br>- Review and refine the architecture presentation in the Proposal Template to align with AWS standards&lt;/td>
+ &lt;td style="text-align: left">07/11/2025&lt;/td>
+ &lt;td style="text-align: left">07/11/2025&lt;/td>
+ &lt;td style="text-align: left">AWS Docs&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td style="text-align: left">Sat&lt;/td>
+ &lt;td style="text-align: left">- Draft the &lt;strong>Technical Implementation&lt;/strong> and deployment roadmap&lt;br>- Fill in corresponding sections in the Proposal Template (Activities, Deliverables, Scope, etc.)&lt;/td>
+ &lt;td style="text-align: left">08/11/2025&lt;/td>
+ &lt;td style="text-align: left">08/11/2025&lt;/td>
+ &lt;td style="text-align: left">Proposal Template.docx&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td style="text-align: left">Sun&lt;/td>
+ &lt;td style="text-align: left">- Finalize the first draft of both the Proposal and the Proposal Template&lt;br>- Submit to mentor for review and gather feedback&lt;br>- Update the Week 9 Worklog&lt;/td>
+ &lt;td style="text-align: left">09/11/2025&lt;/td>
+ &lt;td style="text-align: left">09/11/2025&lt;/td>
+ &lt;td style="text-align: left">Slack / Meeting notes&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;h3 id="week-9-achievements">Week 9 Achievements&lt;/h3>
+&lt;ul>
+&lt;li>
+&lt;p>Completed the first draft of the &lt;strong>Proposal&lt;/strong> and built the structural foundation for the &lt;strong>Proposal Template&lt;/strong>, including:&lt;/p></description></item></channel></rss>
