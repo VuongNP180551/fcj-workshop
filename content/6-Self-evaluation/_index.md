@@ -32,3 +32,4 @@ Below is my detailed self-assessment:
 * Strengthen teamwork skills
 * Improve communication skills and English reading/writing proficiency
  
+    

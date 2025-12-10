@@ -11,7 +11,7 @@ pre: " <b> 1.11. </b> "
 
 ### Week 11 Objectives:
 
-* Consolidate content from the team’s two proposal documents.
+* Consolidate content from the team’s proposal documents.
 * Prepare materials for the final presentation slide deck.
 * Standardize all information and identify the main sections to be presented.
 * Ensure consistency between system architecture and the implementation plan.

@@ -11,7 +11,7 @@ pre: " <b> 1.12. </b> "
 
 ### Week 12 Objectives:
 
-* Present the team’s project to mentors and supervisors.
+* Complete the team’s project and slide presentation
 * Collect feedback for improvement on architecture, implementation, and presentation quality.
 * Identify areas that need adjustment before the final submission.
 * Document all comments and action items for the next sprint.
